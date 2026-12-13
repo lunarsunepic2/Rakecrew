@@ -28,9 +28,10 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          mkdir -p _site/book
+          mkdir -p _site/book _site/garden-studio
           cp index.html CNAME _site/
           cp book/index.html _site/book/index.html
+          cp garden-studio/index.html garden-studio/studio.css garden-studio/*.js garden-studio/*.mjs _site/garden-studio/
           cp -r public/* _site/ 2>/dev/null || true
           if [ -f public/logo.png ]; then cp public/logo.png _site/logo.png; fi
       - name: Upload artifact
