@@ -41,3 +41,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published Garden Studio
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          studio_url="${PAGES_URL%/}/garden-studio/"
+          curl --fail --silent --show-error --location --max-time 15 \
+            --retry 8 --retry-all-errors --retry-delay 5 "$studio_url" -o "$RUNNER_TEMP/garden-studio.html"
+          grep -Fq '<title>Garden Studio | Rakecrew</title>' "$RUNNER_TEMP/garden-studio.html"
+          curl --fail --silent --show-error --location --max-time 15 \
+            --retry 8 --retry-all-errors --retry-delay 5 "${studio_url}studio.js" -o "$RUNNER_TEMP/garden-studio.js"
+          grep -Fq 'bindRequestForm' "$RUNNER_TEMP/garden-studio.js"
