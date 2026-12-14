@@ -64,6 +64,8 @@ const money = new Intl.NumberFormat("en-GB", {
 });
 const staticHosting = document.body.dataset.hosting !== "next";
 const postcodeShape = /^(?:GIR|[A-Z]{1,2}[0-9][A-Z0-9]?)\s*[0-9][A-Z]{2}$/i;
+const suppliedPostcode = new URLSearchParams(location.search).get("postcode") || "";
+if (postcodeShape.test(suppliedPostcode)) $("postcode").value = suppliedPostcode.toUpperCase();
 let locationEstimate;
 let lookupVersion = 0;
 let rateTimer;

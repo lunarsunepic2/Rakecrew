@@ -190,6 +190,35 @@
     @media (min-width: 1024px) {
       .trust-list { grid-template-columns: repeat(3, 1fr); }
     }
+    .service-hero { background: linear-gradient(115deg,#dfebfc,#fff7e9 55%,#e3e7cc); }
+    .service-hero:has([data-pick="cleaning"]:hover, [data-pick="cleaning"]:focus-visible, [data-pick="cleaning"][aria-pressed="true"]) {
+      background: linear-gradient(115deg,#c9def6,#fff7eb 70%,#e9e5f8);
+    }
+    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) {
+      background: linear-gradient(115deg,#dce5c6,#fff2db 68%,#eed6bf);
+    }
+    .service-hero h1 { max-width: none; font-size: clamp(3rem, 8vw, 7rem); line-height: 1; margin-top: 0; }
+    .service-picks { display: flex; gap: .65rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
+    .service-picks button { cursor: pointer; font: inherit; border-radius: 999px; border: 1px solid #4b5a5e; padding: .75rem 1rem; background: #ffffff80; }
+    .service-picks [aria-pressed="true"] { background: #17252c; color: white; }
+    .postcode-check { max-width: 29rem; padding: 1.25rem; border: 1px solid #fff; border-radius: 1.25rem; background: #ffffff80; backdrop-filter: blur(16px); }
+    .postcode-check label { display: block; font-weight: 700; margin-bottom: .5rem; }
+    .postcode-check div { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .postcode-check input { flex: 1; min-width: 8rem; font: inherit; border: 1px solid #778789; border-radius: .75rem; padding: .7rem; text-transform: uppercase; }
+    .postcode-check p { margin: .65rem 0 0; font-size: .9rem; }
+    .service-scene {
+      position: absolute; inset: 13% 8% auto auto; display: none;
+      width: 24%; aspect-ratio: 1; border-radius: 28% 48% 28% 48%;
+      background: #ffffff58; border: 1px solid #fff; box-shadow: inset 0 0 3rem #fff9;
+      place-items: center; isolation: isolate;
+    }
+    .service-scene span { grid-area: 1 / 1; font: clamp(4rem, 13vw, 12rem)/1 Georgia, serif; transition: transform .45s, opacity .45s; }
+    .scene-window { color: #315985; }
+    .scene-plant { color: #465b36; opacity: 0; transform: translateY(14px) rotate(-20deg); }
+    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) .scene-plant { opacity: 1; transform: none; }
+    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) .scene-window { opacity: 0; transform: translateY(-14px) scale(.9); }
+    @media (min-width: 66rem) { .service-scene { display: grid; } }
+    @media (prefers-reduced-motion: reduce) { .service-scene span { transition: none; } }
   </style>
 </head>
 <body>
@@ -201,7 +230,7 @@
       </a>
       <nav class="nav-links">
         <a href="#services">Cleaning</a>
-        <a href="/garden-studio/">Garden Studio</a>
+        <a href="/garden-studio/">Plan Your Garden</a>
         <a href="#how">How It Works</a>
         <a href="#garden-tips">Garden Tips</a>
         <a href="#contact">Contact Us</a>
@@ -210,16 +239,31 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero service-hero">
     <div class="hero-inner">
-      <p class="hero-brand display">Rakecrew</p>
-      <h1>Professional Cleaning, Made Simple.</h1>
-      <p>Book trusted cleaning professionals for your home or business in just a few simple steps.</p>
-      <div class="cta-row">
-        <a class="btn btn-dark" href="/book/">Book a Cleaning</a>
-        <a class="btn btn-outline" href="#contact">Get a Quote</a>
-        <a class="btn btn-outline" href="/garden-studio/">Garden Studio</a>
+      <div class="service-scene" aria-hidden="true">
+        <span class="scene-window">✦</span><span class="scene-plant">❧</span>
       </div>
+      <h1 class="hero-brand">Home and garden.<br>One crew.</h1>
+      <div class="service-picks" aria-label="Choose a service">
+        <button type="button" data-pick="cleaning" aria-pressed="true">Home cleaning</button>
+        <button type="button" data-pick="garden" aria-pressed="false">Garden care</button>
+      </div>
+      <form class="postcode-check" id="postcode-check" action="/book/">
+        <label for="postcode">Check your postcode</label>
+        <div>
+          <input id="postcode" name="postcode" required maxlength="8" autocomplete="postal-code" placeholder="e.g. BA1 2AW">
+          <button class="btn btn-dark" type="submit">Check postcode</button>
+        </div>
+        <p id="postcode-result" role="status"></p>
+        <p>We take requests across the UK. Availability depends on local demand and whether a crew can travel to you. We’ll confirm your options and price after reviewing your request.</p>
+        <div id="property-options" hidden style="display:none">
+          <label for="map-address">Property address (optional)</label>
+          <input id="map-address" autocomplete="street-address">
+          <a id="property-map" target="_blank" rel="noopener noreferrer" hidden>Find this address in Google Maps</a>
+          <a id="continue-service" class="btn btn-outline">Continue to cleaning request</a>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -339,7 +383,6 @@
         <ul>
           <li><a href="mailto:sales@rakecrew.com">sales@rakecrew.com</a></li>
           <li><a href="https://wa.me/447310287294">WhatsApp 07310 287294</a></li>
-          <li>UK-wide</li>
         </ul>
       </div>
     </div>
@@ -347,6 +390,88 @@
   </footer>
   <script>
     document.getElementById('y').textContent = new Date().getFullYear();
+
+    const postcodeForm = document.getElementById('postcode-check');
+    const postcodeInput = document.getElementById('postcode');
+    const postcodeResult = document.getElementById('postcode-result');
+    const propertyOptions = document.getElementById('property-options');
+    const mapAddress = document.getElementById('map-address');
+    const mapLink = document.getElementById('property-map');
+    const continueLink = document.getElementById('continue-service');
+    const lookupButton = postcodeForm.querySelector('button');
+    const picks = document.querySelectorAll('[data-pick]');
+    let confirmedPostcode = '';
+    let lookupVersion = 0;
+
+    function updatePropertyLinks() {
+      const next = postcodeForm.getAttribute('action');
+      continueLink.textContent = next.includes('garden-studio')
+        ? 'Plan your garden request' : 'Continue to cleaning request';
+      continueLink.href = next + '?postcode=' + encodeURIComponent(confirmedPostcode);
+      const address = mapAddress.value.trim();
+      mapLink.hidden = !address;
+      if (address) {
+        const map = new URL('https://www.google.com/maps/search/');
+        map.search = new URLSearchParams({ api: '1', query: address + ', ' + confirmedPostcode + ', UK' });
+        mapLink.href = map.href;
+      } else {
+        mapLink.removeAttribute('href');
+      }
+    }
+
+    picks.forEach(button => button.addEventListener('click', () => {
+      picks.forEach(pick => pick.setAttribute('aria-pressed', String(pick === button)));
+      postcodeForm.setAttribute('action', button.dataset.pick === 'garden'
+        ? '/garden-studio/' : '/book/');
+      if (confirmedPostcode) updatePropertyLinks();
+    }));
+    mapAddress.addEventListener('input', updatePropertyLinks);
+    postcodeInput.addEventListener('input', () => {
+      lookupVersion++;
+      confirmedPostcode = '';
+      postcodeResult.textContent = '';
+      propertyOptions.hidden = true;
+      propertyOptions.style.display = 'none';
+      lookupButton.disabled = false;
+      postcodeInput.setCustomValidity('');
+    });
+    postcodeForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const version = ++lookupVersion;
+      const postcode = postcodeInput.value.toUpperCase().replace(/\s/g, '');
+      if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(postcode)) {
+        postcodeInput.setCustomValidity('Enter a UK postcode, for example BA1 2AW.');
+        postcodeInput.reportValidity();
+        return;
+      }
+
+      lookupButton.disabled = true;
+      postcodeResult.textContent = 'Looking up your postcode…';
+      try {
+        const response = await fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(postcode), {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (version !== lookupVersion) return;
+        if (response.status === 404) {
+          postcodeResult.textContent = 'We couldn’t find that postcode. Check it and try again.';
+          return;
+        }
+        if (!response.ok) throw new Error('Postcode lookup unavailable');
+        const { result } = await response.json();
+        if (version !== lookupVersion) return;
+        confirmedPostcode = result.postcode;
+        postcodeResult.textContent = 'Postcode found. Continue to tell us what you need.';
+        propertyOptions.hidden = false;
+        propertyOptions.style.display = 'grid';
+        updatePropertyLinks();
+      } catch {
+        if (version === lookupVersion) {
+          postcodeResult.textContent = 'The postcode lookup is temporarily unavailable. Try again or contact us.';
+        }
+      } finally {
+        if (version === lookupVersion) lookupButton.disabled = false;
+      }
+    });
 
     const question = document.getElementById('tip-question');
     const answer = document.getElementById('tip-answer');
@@ -371,7 +496,12 @@
       month: 'numeric', timeZone: 'Europe/London',
     }).format(new Date())) - 1;
     const seasonalStart = { winter: 1, spring: 1, summer: 2, autumn: 1 };
-    const start = seasonalStart[seasons[ukMonth]];
+    const day = new Intl.DateTimeFormat('en-CA', {
+      dateStyle: 'short', timeZone: 'Europe/London',
+    }).formatToParts(new Date());
+    const calendar = Object.fromEntries(day.map(part => [part.type, part.value]));
+    const pair = Math.floor(Date.UTC(2000 + Number(calendar.year), calendar.month - 1, calendar.day) / 172800000);
+    const start = (seasonalStart[seasons[ukMonth]] + pair) % tips.length;
     let current = 0;
 
     function showTip() {

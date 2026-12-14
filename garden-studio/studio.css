@@ -478,3 +478,11 @@ button:hover,
   object-fit: cover;
   border-radius: 8px;
 }
+
+body { background: linear-gradient(135deg, #242d31, #41454a 60%, #343b38); }
+body > header {
+  position: sticky; top: 0; z-index: 10;
+  background: #273239e6; backdrop-filter: blur(18px); border-bottom: 1px solid #ffffff30;
+}
+body > header a { color: #fff; }
+.panel { background: #f3f7fb14; border-color: #eff7ff38; backdrop-filter: blur(16px); }
