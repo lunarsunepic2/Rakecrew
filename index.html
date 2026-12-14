@@ -162,6 +162,31 @@
       .trust-list { grid-template-columns: repeat(2, 1fr); }
       .foot-grid { grid-template-columns: 1.2fr 1fr 1fr; }
     }
+    .hero {
+      min-height: clamp(32rem, 75vh, 52rem);
+      background:
+        radial-gradient(ellipse at 84% 25%, #f2cda5 0%, transparent 45%),
+        radial-gradient(ellipse at 72% 90%, #e6d7ef 0%, transparent 42%),
+        linear-gradient(145deg, #fffaf2, #f7f8f5);
+    }
+    #garden-tips, #contact { scroll-margin-top: 4rem; }
+    .garden-tips { background: #f8eee4; }
+    .tips-layout { display: grid; align-items: start; gap: 1.5rem 3rem; }
+    .tip-card {
+      background: #fffaf5; border: 1px solid #dfcdbd; border-radius: 1.25rem;
+      padding: 1.25rem; min-height: 12rem;
+    }
+    .tip-controls[hidden] { display: none; }
+    .tip-card h3 { margin-bottom: .75rem; font-size: 1.35rem; }
+    .tip-card p { margin: .65rem 0; line-height: 1.5; }
+    .tip-card summary { cursor: pointer; font-weight: 600; width: fit-content; }
+    .tip-card a, #contact .contact-number { text-decoration: underline; text-underline-offset: .2em; }
+    .tip-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+    .contact-actions { margin-top: 1.25rem; }
+    .contact-number { display: inline-block; margin-top: 1rem; font-size: 1.2rem; }
+    @media (min-width: 768px) {
+      .tips-layout { grid-template-columns: 1fr 1.3fr; }
+    }
     @media (min-width: 1024px) {
       .trust-list { grid-template-columns: repeat(3, 1fr); }
     }
@@ -178,7 +203,8 @@
         <a href="#services">Cleaning</a>
         <a href="/garden-studio/">Garden Studio</a>
         <a href="#how">How It Works</a>
-        <a href="mailto:sales@rakecrew.com">Contact</a>
+        <a href="#garden-tips">Garden Tips</a>
+        <a href="#contact">Contact Us</a>
         <a class="btn btn-dark btn-sm" href="/book/">Book Now</a>
       </nav>
     </div>
@@ -191,7 +217,7 @@
       <p>Book trusted cleaning professionals for your home or business in just a few simple steps.</p>
       <div class="cta-row">
         <a class="btn btn-dark" href="/book/">Book a Cleaning</a>
-        <a class="btn btn-outline" href="mailto:sales@rakecrew.com?subject=Quote%20request">Get a Quote</a>
+        <a class="btn btn-outline" href="#contact">Get a Quote</a>
         <a class="btn btn-outline" href="/garden-studio/">Garden Studio</a>
       </div>
     </div>
@@ -250,12 +276,44 @@
     </div>
   </section>
 
+  <section class="garden-tips" id="garden-tips" aria-labelledby="garden-tips-title">
+    <div class="wrap tips-layout">
+      <h2 class="display" id="garden-tips-title">Garden Care Tips</h2>
+      <div>
+        <article class="tip-card" aria-live="polite">
+          <h3 id="tip-question">When should I water my pots?</h3>
+          <details id="tip-details">
+            <summary>Reveal tip</summary>
+            <p id="tip-answer">Feel the compost about a third of the way down. If it feels dry, water the compost around the plant.</p>
+            <a id="tip-source" href="https://www.rhs.org.uk/container-gardening/how-to-water-containers">RHS advice</a>
+          </details>
+        </article>
+        <div class="tip-controls" id="tip-controls" hidden>
+          <button type="button" class="btn btn-outline btn-sm" id="tip-prev">Previous</button>
+          <button type="button" class="btn btn-dark btn-sm" id="tip-next">Next tip</button>
+          <span id="tip-count" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="book">
     <p class="big display">Rakecrew</p>
     <p>Professional cleaning services. Booked simply.</p>
     <div class="cta-row">
       <a class="btn btn-light" href="/book/">Book a Cleaning</a>
-      <a class="btn btn-ghost" href="mailto:sales@rakecrew.com?subject=Quote%20request">Get a Quote</a>
+      <a class="btn btn-ghost" href="#contact">Get a Quote</a>
+    </div>
+  </section>
+
+  <section class="bg-white" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="display" id="contact-title">Contact Us</h2>
+      <a class="contact-number" href="tel:+447310287294">07310 287294</a>
+      <div class="cta-row contact-actions">
+        <a class="btn btn-dark" href="https://wa.me/447310287294">Open WhatsApp</a>
+        <a class="btn btn-outline" href="sms:+447310287294">Open Messages</a>
+      </div>
     </div>
   </section>
 
@@ -273,7 +331,7 @@
         <ul>
           <li><a href="#services">Cleaning Services</a></li>
           <li><a href="/book/">Book a Cleaning</a></li>
-          <li><a href="mailto:sales@rakecrew.com">Request a Quote</a></li>
+          <li><a href="#contact">Request a Quote</a></li>
         </ul>
       </div>
       <div>
@@ -287,6 +345,55 @@
     </div>
     <div class="copy">© <span id="y"></span> Rakecrew. All rights reserved.</div>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    const question = document.getElementById('tip-question');
+    const answer = document.getElementById('tip-answer');
+    const source = document.getElementById('tip-source');
+    const details = document.getElementById('tip-details');
+    const count = document.getElementById('tip-count');
+    const tips = [
+      [question.textContent, answer.textContent, source.href],
+      ['How can I keep moisture in my borders?',
+        'Cover bare soil with organic mulch to slow evaporation and suppress weeds.',
+        'https://www.rhs.org.uk/soil-composts-mulches/mulch'],
+      ['Should I cut the lawn short in summer?',
+        'Raise the mower blade during dry spells. Longer grass is better able to cope with drought.',
+        'https://www.rhs.org.uk/lawns/mowing'],
+      ['Where should I aim the watering can?',
+        'Water the soil around the roots so moisture reaches the part of the plant that needs it.',
+        'https://www.rhs.org.uk/garden-jobs/garden-watering-methods'],
+    ];
+    const seasons = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
+      'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
+    const ukMonth = Number(new Intl.DateTimeFormat('en-GB', {
+      month: 'numeric', timeZone: 'Europe/London',
+    }).format(new Date())) - 1;
+    const seasonalStart = { winter: 1, spring: 1, summer: 2, autumn: 1 };
+    const start = seasonalStart[seasons[ukMonth]];
+    let current = 0;
+
+    function showTip() {
+      const [prompt, response, url] = tips[(start + current) % tips.length];
+      details.open = false;
+      question.textContent = prompt;
+      answer.textContent = response;
+      source.href = url;
+      count.textContent = (current + 1) + ' of ' + tips.length;
+    }
+
+    document.getElementById('tip-prev').addEventListener('click', () => {
+      current = (current + tips.length - 1) % tips.length;
+      showTip();
+    });
+    document.getElementById('tip-next').addEventListener('click', () => {
+      current = (current + 1) % tips.length;
+      showTip();
+    });
+    showTip();
+    const controls = document.getElementById('tip-controls');
+    controls.hidden = false;
+  </script>
 </body>
 </html>
