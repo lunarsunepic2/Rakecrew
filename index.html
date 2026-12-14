@@ -426,6 +426,17 @@
       if (confirmedPostcode) updatePropertyLinks();
     }));
     mapAddress.addEventListener('input', updatePropertyLinks);
+    continueLink.addEventListener('click', () => {
+      if (!continueLink.pathname.includes('/book/')) return;
+      try {
+        sessionStorage.removeItem('rakecrew.cleaningAddress');
+        if (mapAddress.value.trim().length > 3) {
+          sessionStorage.setItem('rakecrew.cleaningAddress', JSON.stringify({
+            postcode: confirmedPostcode, address: mapAddress.value.trim(),
+          }));
+        }
+      } catch { /* The booking form still accepts manual address entry. */ }
+    });
     postcodeInput.addEventListener('input', () => {
       lookupVersion++;
       confirmedPostcode = '';

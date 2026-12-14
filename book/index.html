@@ -87,6 +87,13 @@
     .scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1rem 0; }
     .scope-grid fieldset { min-width: 0; margin: 0; border: 1px solid #d7e0e8; background: #f5f9fc; border-radius: 1rem; padding: .5rem; }
     .scope-grid legend { font-weight: 700; padding: 0 .45rem; }
+    .scope-image { display: block; width: min(100%, 10rem); margin: .35rem 0; border-radius: .55rem; }
+    .item-art { aspect-ratio: 1; background: url("/images/cleaning-items.jpg") 0 0 / 300% 200% no-repeat; }
+    .item-art[data-art="hob"] { background-position: 50% 0; }
+    .item-art[data-art="bath"] { background-position: 100% 0; }
+    .item-art[data-art="basin"] { background-position: 0 100%; }
+    .item-art[data-art="rug"] { background-position: 50% 100%; }
+    .item-art[data-art="hood"] { background-position: 100% 100%; }
   </style>
 </head>
 <body>
@@ -124,11 +131,15 @@
       { id: "balcony", label: "Balcony / patio", pence: 1500 },
     ];
     const CLEANING_SCOPE = [
-      { icon: "🍽️", area: "Kitchen", tasks: ["Hob", "Countertops", "Splashback", "Extractor fan"] },
-      { icon: "🛁", area: "Bathroom", tasks: ["Bath or shower", "Toilet and basin", "Tiles", "Extractor fan vent"] },
-      { icon: "🛋️", area: "Living areas", tasks: ["Sofa or armchair", "Rugs and mats", "Hard floors", "Skirting boards"] },
-      { icon: "🛏️", area: "Bedrooms and stairs", tasks: ["Bedroom surfaces", "Stairs and landings", "Banisters", "Internal doors"] },
+      { area: "Kitchen", tasks: ["Hob", "Countertops", "Splashback", "Extractor fan"] },
+      { area: "Bathroom", tasks: ["Bath or shower", "Toilet and basin", "Tiles", "Extractor fan vent"] },
+      { area: "Living areas", tasks: ["Sofa or armchair", "Dining table", "Rugs and mats", "Hard floors", "Skirting boards"] },
+      { area: "Bedrooms and stairs", tasks: ["Bedroom surfaces", "Stairs and landings", "Banisters", "Internal doors"] },
     ];
+    const ITEM_ART = {
+      "Dining table": "table", "Hob": "hob", "Bath or shower": "bath",
+      "Toilet and basin": "basin", "Rugs and mats": "rug", "Extractor fan": "hood",
+    };
     const BASE = { regular: 4500, deep: 5500, end_of_tenancy: 7500, office: 6000, move: 7000 };
     const BED = { regular: 1500, deep: 2000, end_of_tenancy: 2500, office: 0, move: 2200 };
     const BATH = { regular: 1200, deep: 1500, end_of_tenancy: 1800, office: 1000, move: 1600 };
@@ -136,14 +147,25 @@
     const TIMES = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
     const STEPS = ["Service","Location","Property","Schedule","Summary","Details"];
 
+    const postcodePattern = /^(?:GIR|[A-Z]{1,2}[0-9][A-Z0-9]?)\s*[0-9][A-Z]{2}$/i;
+    const postcodeParameter = new URLSearchParams(location.search).get("postcode") || "";
+    const initialPostcode = postcodePattern.test(postcodeParameter) ? postcodeParameter.toUpperCase() : "";
+    let initialAddress = "";
+    try {
+      const handoff = JSON.parse(sessionStorage.getItem("rakecrew.cleaningAddress") || "null");
+      sessionStorage.removeItem("rakecrew.cleaningAddress");
+      if (initialPostcode && handoff?.postcode === initialPostcode && typeof handoff.address === "string" && handoff.address.trim().length > 3) {
+        initialAddress = handoff.address.trim();
+      }
+    } catch { /* The location step remains available. */ }
+
     const state = {
       step: 0,
       service: null,
-      postcode: new URLSearchParams(location.search).get("postcode")?.toUpperCase().match(/^[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}$/)?.[0] || "",
+      postcode: initialPostcode,
       scope: [],
-      address: "",
-      addresses: [],
-      manual: false,
+      address: initialAddress,
+      skipAddress: Boolean(initialAddress),
       bedrooms: 1,
       bathrooms: 1,
       propertyType: "flat",
@@ -156,8 +178,6 @@
       name: "",
       email: "",
       phone: "",
-      lookingUp: false,
-      lookupError: "",
       submitting: false,
       error: "",
       done: false,
@@ -185,42 +205,12 @@
     }
     function canNext() {
       if (state.step === 0) return !!state.service;
-      if (state.step === 1) return state.postcode.trim() && state.address.trim();
+      if (state.step === 1) return postcodePattern.test(state.postcode.trim()) && state.address.trim().length > 3;
       if (state.step === 2) return true;
       if (state.step === 3) return !!state.date && !!state.time;
       if (state.step === 4) return true;
       if (state.step === 5) return state.name.trim().length > 1 && state.email.includes("@") && state.phone.trim().length >= 8;
       return false;
-    }
-
-    async function lookup() {
-      state.lookupError = "";
-      state.lookingUp = true;
-      render();
-      const pc = state.postcode.trim();
-      const ok = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(pc);
-      if (!ok) {
-        state.lookupError = "Please enter a valid UK postcode";
-        state.lookingUp = false;
-        state.manual = true;
-        render();
-        return;
-      }
-      try {
-        const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=gb&postalcode=${encodeURIComponent(pc)}&limit=8`;
-        const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "rakecrew/2.0 (sales@rakecrew.com)" } });
-        const data = await res.json();
-        state.addresses = (data || []).map((d) => d.display_name);
-        if (!state.addresses.length) {
-          state.lookupError = "No addresses found. Enter your address manually.";
-          state.manual = true;
-        }
-      } catch {
-        state.lookupError = "Lookup failed. Enter your address manually.";
-        state.manual = true;
-      }
-      state.lookingUp = false;
-      render();
     }
 
     async function submitBooking() {
@@ -306,20 +296,16 @@
         html = `<h2>Where should we clean?</h2>
           <p class="hint">We take requests across the UK. We’ll confirm availability for your address before you pay.</p>
           <label class="field"><span>UK postcode</span>
-            <div style="display:flex;gap:.5rem">
-              <input id="pc" value="${state.postcode}" placeholder="e.g. BA1 2AW" />
-              <button type="button" class="btn btn-dark" id="findBtn" style="border-radius:12px;white-space:nowrap">${state.lookingUp ? "…" : "Find"}</button>
-            </div>
+            <input id="pc" autocomplete="postal-code" placeholder="e.g. BA1 2AW" />
           </label>
-          ${state.lookupError ? `<p class="err">${state.lookupError}</p>` : ""}
-          ${state.addresses.length && !state.manual ? `<p class="hint">Select your address</p>` + state.addresses.map((a) => `
-            <button type="button" class="addr ${state.address === a ? "on" : ""}" data-addr="${a.replace(/"/g, "&quot;")}">${a}</button>`).join("") : ""}
-          <button type="button" class="linkish" id="manualToggle">${state.manual ? "Use address lookup" : "Enter address manually"}</button>
-          ${state.manual ? `<label class="field"><span>Full address</span><textarea id="manualAddr" rows="3">${state.address}</textarea></label>` : ""}`;
+          <label class="field"><span>House name or number and street</span>
+            <textarea id="manualAddr" autocomplete="street-address" rows="2"></textarea>
+          </label>`;
       }
       if (state.step === 2) {
         const p = price();
         html = `<h2>Property details</h2>
+          ${state.skipAddress ? `<button type="button" class="linkish" id="edit-address">Edit cleaning address</button>` : ""}
           <label class="field"><span>Property type</span>
             <select id="ptype">
               <option value="flat" ${state.propertyType==="flat"?"selected":""}>Flat / apartment</option>
@@ -342,10 +328,10 @@
           <h3>What needs attention?</h3>
           <p class="hint">Select the jobs you want us to review. We’ll confirm any changes to the estimate.</p>
           <div class="scope-grid">
-            ${CLEANING_SCOPE.map(({ icon, area, tasks }) => `
-              <fieldset><legend><span aria-hidden="true">${icon}</span> ${area}</legend>
+            ${CLEANING_SCOPE.map(({ area, tasks }) => `
+              <fieldset><legend>${area}</legend>
               ${tasks.map(task => `
-                <label class="check"><span><input type="checkbox" data-scope="${task}" ${state.scope.includes(task) ? "checked" : ""}> ${task}</span></label>
+                <label class="check"><span>${task === "Sofa or armchair" ? '<img class="scope-image" src="/images/sofa-sample.jpg" alt="" width="160" height="160" loading="lazy">' : ITEM_ART[task] ? `<span class="scope-image item-art" data-art="${ITEM_ART[task]}" aria-hidden="true"></span>` : ""}<input type="checkbox" data-scope="${task}" ${state.scope.includes(task) ? "checked" : ""}> ${task}</span></label>
               `).join("")}
               </fieldset>
             `).join("")}
@@ -371,7 +357,7 @@
             ${state.scope.length ? `<div><span>Cleaning requests</span><strong>${state.scope.join(", ")}</strong></div>` : ""}
             <div class="total"><span>Estimated total</span><span>${gbp(p.total)}</span></div>
             <div><span style="color:var(--muted)">Service</span><strong>${serviceLabel()}</strong></div>
-            <div><span style="color:var(--muted)">Address</span><strong style="text-align:right;max-width:60%">${state.address}</strong></div>
+            <div><span style="color:var(--muted)">Address</span><strong id="summary-address" style="text-align:right;max-width:60%"></strong></div>
             <div><span style="color:var(--muted)">Date & time</span><strong>${state.date} · ${state.time}</strong></div>
             <div><span style="color:var(--muted)">Extras</span><strong style="text-align:right;max-width:60%">${extrasLabel}</strong></div>
           </div>
@@ -406,8 +392,15 @@
 
     function bind() {
       root = document.getElementById("wizard");
+      const summaryAddress = document.getElementById("summary-address");
+      if (summaryAddress) summaryAddress.textContent = state.address;
+      const editAddress = document.getElementById("edit-address");
+      if (editAddress) editAddress.addEventListener("click", () => {
+        state.skipAddress = false;
+        state.step = 1;
+        render();
+      });
       root.querySelectorAll("[data-service]").forEach((el) => el.addEventListener("click", () => { state.service = el.dataset.service; render(); }));
-      root.querySelectorAll("[data-addr]").forEach((el) => el.addEventListener("click", () => { state.address = el.dataset.addr; render(); }));
       root.querySelectorAll("[data-time]").forEach((el) => el.addEventListener("click", () => { state.time = el.dataset.time; render(); }));
       root.querySelectorAll("[data-pay]").forEach((el) => el.addEventListener("click", () => { state.paymentType = el.dataset.pay; render(); }));
       root.querySelectorAll("[data-extra]").forEach((el) => el.addEventListener("change", () => {
@@ -416,14 +409,21 @@
         else state.extras = state.extras.filter((x) => x !== id);
         render();
       }));
-      const findBtn = document.getElementById("findBtn");
-      if (findBtn) findBtn.addEventListener("click", () => { state.postcode = document.getElementById("pc").value.toUpperCase(); lookup(); });
       const pc = document.getElementById("pc");
-      if (pc) pc.addEventListener("input", (e) => { state.postcode = e.target.value.toUpperCase(); });
-      const manualToggle = document.getElementById("manualToggle");
-      if (manualToggle) manualToggle.addEventListener("click", () => { state.manual = !state.manual; render(); });
-      const manualAddr = document.getElementById("manualAddr");
-      if (manualAddr) manualAddr.addEventListener("input", (e) => { state.address = e.target.value; });
+      const address = document.getElementById("manualAddr");
+      if (pc && address) {
+        pc.value = state.postcode;
+        address.value = state.address;
+        const updateAddress = () => {
+          state.postcode = pc.value.trim().toUpperCase();
+          state.address = address.value.trim();
+          document.getElementById("nextBtn").disabled = !canNext();
+        };
+        for (const input of [pc, address]) {
+          input.addEventListener("input", updateAddress);
+          input.addEventListener("change", updateAddress);
+        }
+      }
       ["beds","baths","ptype","psize","date","req","name","email","phone"].forEach((id) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -454,9 +454,9 @@
         state.scope = input.checked ? [...state.scope, task] : state.scope.filter(item => item !== task);
       }));
       const back = document.getElementById("backBtn");
-      if (back) back.addEventListener("click", () => { state.step = Math.max(0, state.step - 1); render(); });
+      if (back) back.addEventListener("click", () => { state.step = state.step === 2 && state.skipAddress ? 0 : Math.max(0, state.step - 1); render(); });
       const next = document.getElementById("nextBtn");
-      if (next) next.addEventListener("click", () => { if (!canNext()) return; state.step++; render(); });
+      if (next) next.addEventListener("click", () => { if (!canNext()) return; state.step += state.step === 0 && state.skipAddress ? 2 : 1; render(); });
       const pay = document.getElementById("payBtn");
       if (pay) pay.addEventListener("click", () => { if (canNext()) submitBooking(); });
     }
