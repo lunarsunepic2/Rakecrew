@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IlIcwmjl0rET0Et4Xpy/LAHW4yEi//tnXtB7WaG6h6M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you · Rakecrew</title>
+<link rel="icon" href="mark.png">
+<style>
+*{box-sizing:border-box}
+body{--ink:#103927;--action:#155a40;--wash:#ebf5ec;margin:0;color:var(--ink);background:var(--wash);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body.cleaning{--ink:#103864;--action:#095da9;--wash:#eef7ff}
+main{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:clamp(24px,6vw,96px);position:relative;isolation:isolate}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;object-position:60% center}
+main:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#102f232e,transparent);z-index:-1}
+article{max-width:555px;border:1px solid #ffffffaa;padding:clamp(28px,4.3vw,66px);background:linear-gradient(130deg,#fffffff7,#f6faf1da);backdrop-filter:blur(27px);-webkit-backdrop-filter:blur(27px);border-radius:34px;box-shadow:0 22px 70px #082e201f}
+.brand{display:inline-flex;align-items:center;font:bold 25px Georgia;letter-spacing:-.055em;color:inherit;text-decoration:none}
+.brand img{width:1.25em;margin-right:-.065em;filter:brightness(0) saturate(100%) invert(15%) sepia(10%) saturate(2156%) hue-rotate(99deg) brightness(87%)}
+.cleaning .brand img{filter:brightness(0) saturate(100%) invert(19%) sepia(31%) saturate(2160%) hue-rotate(174deg)}
+.status{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;color:var(--action);margin:clamp(36px,6vh,72px) 0 16px}
+svg{background:var(--action);border-radius:50%;width:24px;height:24px}
+h1{font-size:clamp(37px,4.6vw,66px);letter-spacing:-.058em;line-height:1.02;margin:0;text-wrap:balance}
+p{font-size:clamp(16px,1.4vw,19px);line-height:1.5;margin:20px 0 30px;max-width:36ch}
+.back{display:inline-flex;align-items:center;gap:12px;padding:15px 23px;border-radius:40px;background:var(--action);color:white;text-decoration:none;font-size:15px;font-weight:600}
+.back:hover{filter:brightness(1.12)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.careers main{justify-content:end}
+.careers .cover{object-position:27% center}
+@media(max-width:700px){main{align-items:end;padding:30svh 16px 20px}article{border-radius:25px;padding:26px}.cover{object-position:73% center}.careers .cover{height:64%;object-position:14% top}.status{margin-top:32px}.back{justify-content:center;width:100%}}
+@media(prefers-reduced-motion:no-preference){article{animation:arrive .62s cubic-bezier(.2,.75,.2,1)}path{stroke-dasharray:23;animation:tick .5s .25s both}@keyframes arrive{from{opacity:0;transform:translateY(18px)}}@keyframes tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" alt="">
+<article>
+<a class="brand" href="index.html" aria-label="Rakecrew home"><img src="mark.png" alt="">akecrew</a>
+<div class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-9" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Request received</span></div>
+<h1>Over to the crew.</h1>
+<p>Thanks, we’ve received your request. We’ll be in touch shortly.</p>
+<a class="back" href="index.html"><span>Back to Rakecrew</span> <span aria-hidden="true">→</span></a>
+</article>
+</main>
+<script>
+const kind=new URLSearchParams(location.search).get('form')
+const pages=new Map([
+ ['garden',['about.jpg','Over to the crew.','Thanks, we’ve received your garden visit request. We’ll be in touch shortly to arrange a time.']],
+ ['studio',['lavenderwide.jpg','Over to the crew.','Thanks for sharing your garden plans. We’ll review the details and get in touch shortly.']],
+ ['cleaning',['interior.png','Leave it to the crew.','Thanks, we’ve received your cleaning enquiry. We’ll be in touch shortly about your quote.']],
+ ['careers',['careers.png','Thanks for reaching out.','We’ve received your application. Our team will review it and get in touch shortly.']]
+])
+const [image,title,message]=pages.get(kind)||['about.jpg']
+document.querySelector('.cover').src=image
+if(title){
+ document.body.className=kind
+ document.querySelector('h1').textContent=title
+ document.querySelector('p').textContent=message
+}
+if(kind==='careers')document.querySelector('.status span').textContent='Application received'
+if(kind==='cleaning')document.querySelector('.back').href='index.html#cleaning'
+</script>
+</body>
+</html>

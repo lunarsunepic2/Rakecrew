@@ -1,540 +1,685 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rakecrew — Professional Cleaning, Made Simple</title>
-  <meta name="description" content="Book trusted cleaning professionals for your home or business in just a few simple steps." />
-  <link rel="icon" href="/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #f7f8f5;
-      --bg-soft: #eef1ea;
-      --ink: #0c1210;
-      --muted: #5c675f;
-      --line: #d5ddd6;
-      --sage: #1f6b45;
-      --sage-deep: #144a30;
-      --sage-soft: #dceee4;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Outfit, system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .display { font-family: Fraunces, Georgia, serif; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(247,248,245,.88);
-      border-bottom: 1px solid rgba(213,221,214,.7);
-    }
-    .nav {
-      max-width: 72rem; margin: 0 auto;
-      height: 4rem; padding: 0 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .brand { display: flex; align-items: center; gap: .65rem; font-family: Fraunces, serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: none; gap: 1.5rem; align-items: center; }
-    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 999px; padding: 1rem 1.75rem;
-      font-size: .95rem; font-weight: 600; border: none; cursor: pointer;
-      transition: .2s ease;
-    }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { background: var(--sage-deep); }
-    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-    .btn-outline:hover { background: var(--ink); color: #fff; }
-    .btn-sm { padding: .65rem 1.2rem; font-size: 13px; }
-    .hero {
-      min-height: 88vh; display: flex; align-items: center;
-      position: relative; overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse 90% 70% at 15% 10%, #dceee4 0%, transparent 50%),
-        radial-gradient(ellipse 70% 50% at 90% 80%, #eef1ea 0%, transparent 45%),
-        linear-gradient(165deg, #f7f8f5 0%, #eef1ea 100%);
-    }
-    .hero-inner { max-width: 72rem; margin: 0 auto; padding: 5rem 1.25rem; width: 100%; }
-    .hero-brand {
-      font-family: Fraunces, serif; font-weight: 800;
-      font-size: clamp(4rem, 14vw, 9rem);
-      line-height: .88; letter-spacing: -.045em;
-      color: #050805;
-    }
-    .hero h1 {
-      margin-top: 2rem; max-width: 36rem;
-      font-size: clamp(1.85rem, 4.5vw, 3rem);
-      font-weight: 800; letter-spacing: -.02em; line-height: 1.12;
-      color: #050805;
-    }
-    .hero p {
-      margin-top: 1.25rem; max-width: 32rem;
-      font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); line-height: 1.6;
-    }
-    .cta-row { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: .75rem; }
-    section { padding: 5rem 1.25rem; }
-    .wrap { max-width: 72rem; margin: 0 auto; }
-    .label {
-      font-size: .72rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: var(--sage);
-    }
-    h2.display {
-      margin-top: 1rem; font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 700; letter-spacing: -.02em; line-height: 1.1;
-    }
-    .grid-3 {
-      margin-top: 3.5rem;
-      display: grid; gap: 2.5rem 3rem;
-      grid-template-columns: 1fr;
-    }
-    .svc-bar {
-      width: 3rem; height: 4px; border-radius: 99px;
-      background: var(--sage); margin-bottom: 1.1rem;
-    }
-    .svc h3 { font-size: 1.15rem; font-weight: 700; }
-    .svc p { margin-top: .75rem; font-size: 15px; color: var(--muted); line-height: 1.6; }
-    .bg-white { background: #fff; }
-    .bg-soft { background: var(--bg-soft); border-top: 1px solid var(--line); }
-    .step-n {
-      font-family: Fraunces, serif; font-size: 3rem; font-weight: 700;
-      color: rgba(31,107,69,.25);
-    }
-    .trust-list {
-      margin-top: 3rem; display: grid; gap: 1rem;
-      grid-template-columns: 1fr;
-    }
-    .trust-item {
-      display: flex; align-items: center; gap: .75rem;
-      background: var(--bg-soft); border-radius: 1rem;
-      padding: 1.15rem 1.25rem; font-weight: 600; font-size: 15px;
-    }
-    .check {
-      width: 1.75rem; height: 1.75rem; border-radius: 999px;
-      background: var(--sage); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700; flex-shrink: 0;
-    }
-    .band {
-      background: var(--ink); color: #fff; text-align: center;
-      padding: 5rem 1.25rem;
-    }
-    .band .big {
-      font-family: Fraunces, serif; font-weight: 800;
-      font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: -.02em;
-    }
-    .band p { margin: 1rem auto 0; max-width: 24rem; color: rgba(255,255,255,.65); font-size: 17px; }
-    .band .cta-row { justify-content: center; }
-    .btn-light { background: #fff; color: var(--ink); }
-    .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.3); }
-    footer {
-      background: var(--bg-soft); border-top: 1px solid var(--line);
-      padding: 3.5rem 1.25rem 1.5rem;
-    }
-    .foot-grid {
-      max-width: 72rem; margin: 0 auto;
-      display: grid; gap: 2.5rem;
-    }
-    .foot-grid h4 { font-size: 13px; font-weight: 700; margin-bottom: .75rem; }
-    .foot-grid ul { list-style: none; }
-    .foot-grid li { margin: .4rem 0; font-size: 14px; color: var(--muted); }
-    .copy {
-      max-width: 72rem; margin: 2rem auto 0; padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      text-align: center; font-size: 12px; color: var(--muted);
-    }
-    @media (min-width: 768px) {
-      .nav { padding: 0 2rem; }
-      .nav-links { display: flex; }
-      .hero-inner, section, .band, footer { padding-left: 2rem; padding-right: 2rem; }
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .trust-list { grid-template-columns: repeat(2, 1fr); }
-      .foot-grid { grid-template-columns: 1.2fr 1fr 1fr; }
-    }
-    .hero {
-      min-height: clamp(32rem, 75vh, 52rem);
-      background:
-        radial-gradient(ellipse at 84% 25%, #f2cda5 0%, transparent 45%),
-        radial-gradient(ellipse at 72% 90%, #e6d7ef 0%, transparent 42%),
-        linear-gradient(145deg, #fffaf2, #f7f8f5);
-    }
-    #garden-tips, #contact { scroll-margin-top: 4rem; }
-    .garden-tips { background: #f8eee4; }
-    .tips-layout { display: grid; align-items: start; gap: 1.5rem 3rem; }
-    .tip-card {
-      background: #fffaf5; border: 1px solid #dfcdbd; border-radius: 1.25rem;
-      padding: 1.25rem; min-height: 12rem;
-    }
-    .tip-controls[hidden] { display: none; }
-    .tip-card h3 { margin-bottom: .75rem; font-size: 1.35rem; }
-    .tip-card p { margin: .65rem 0; line-height: 1.5; }
-    .tip-card summary { cursor: pointer; font-weight: 600; width: fit-content; }
-    .tip-card a, #contact .contact-number { text-decoration: underline; text-underline-offset: .2em; }
-    .tip-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
-    .contact-actions { margin-top: 1.25rem; }
-    .contact-number { display: inline-block; margin-top: 1rem; font-size: 1.2rem; }
-    @media (min-width: 768px) {
-      .tips-layout { grid-template-columns: 1fr 1.3fr; }
-    }
-    @media (min-width: 1024px) {
-      .trust-list { grid-template-columns: repeat(3, 1fr); }
-    }
-    .service-hero { background: linear-gradient(115deg,#dfebfc,#fff7e9 55%,#e3e7cc); }
-    .service-hero:has([data-pick="cleaning"]:hover, [data-pick="cleaning"]:focus-visible, [data-pick="cleaning"][aria-pressed="true"]) {
-      background: linear-gradient(115deg,#c9def6,#fff7eb 70%,#e9e5f8);
-    }
-    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) {
-      background: linear-gradient(115deg,#dce5c6,#fff2db 68%,#eed6bf);
-    }
-    .service-hero h1 { max-width: none; font-size: clamp(3rem, 8vw, 7rem); line-height: 1; margin-top: 0; }
-    .service-picks { display: flex; gap: .65rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
-    .service-picks button { cursor: pointer; font: inherit; border-radius: 999px; border: 1px solid #4b5a5e; padding: .75rem 1rem; background: #ffffff80; }
-    .service-picks [aria-pressed="true"] { background: #17252c; color: white; }
-    .postcode-check { max-width: 29rem; padding: 1.25rem; border: 1px solid #fff; border-radius: 1.25rem; background: #ffffff80; backdrop-filter: blur(16px); }
-    .postcode-check label { display: block; font-weight: 700; margin-bottom: .5rem; }
-    .postcode-check div { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .postcode-check input { flex: 1; min-width: 8rem; font: inherit; border: 1px solid #778789; border-radius: .75rem; padding: .7rem; text-transform: uppercase; }
-    .postcode-check p { margin: .65rem 0 0; font-size: .9rem; }
-    .service-scene {
-      position: absolute; inset: 13% 8% auto auto; display: none;
-      width: 24%; aspect-ratio: 1; border-radius: 28% 48% 28% 48%;
-      background: #ffffff58; border: 1px solid #fff; box-shadow: inset 0 0 3rem #fff9;
-      place-items: center; isolation: isolate;
-    }
-    .service-scene span { grid-area: 1 / 1; font: clamp(4rem, 13vw, 12rem)/1 Georgia, serif; transition: transform .45s, opacity .45s; }
-    .scene-window { color: #315985; }
-    .scene-plant { color: #465b36; opacity: 0; transform: translateY(14px) rotate(-20deg); }
-    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) .scene-plant { opacity: 1; transform: none; }
-    .service-hero:has([data-pick="garden"]:hover, [data-pick="garden"]:focus-visible, [data-pick="garden"][aria-pressed="true"]) .scene-window { opacity: 0; transform: translateY(-14px) scale(.9); }
-    @media (min-width: 66rem) { .service-scene { display: grid; } }
-    @media (prefers-reduced-motion: reduce) { .service-scene span { transition: none; } }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="/">
-        <img src="/logo.png" alt="" width="32" height="32" />
-        Rakecrew
-      </a>
-      <nav class="nav-links">
-        <a href="#services">Cleaning</a>
-        <a href="/garden-studio/">Plan Your Garden</a>
-        <a href="#how">How It Works</a>
-        <a href="#garden-tips">Garden Tips</a>
-        <a href="#contact">Contact Us</a>
-        <a class="btn btn-dark btn-sm" href="/book/">Book Now</a>
-      </nav>
-    </div>
-  </header>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NYRjI2QGV6rv3kKs6JlSKyzjUV8noEQri/3jS3uX7dQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfcf9">
+<link rel="icon" href="mark.png">
+<title>Rakecrew — Garden care</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#102c20;--ink:#102c20;--green:#145b3e;--lime:#dcf6ae;--edge:max(5vw,(100vw - 1220px)/2);background:#102c20}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overscroll-behavior:none;overflow:hidden}
+button,a,input,textarea,select{font:inherit;color:inherit}
+button,a{border:none;background:transparent;cursor:pointer;padding:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid #59b68b;outline-offset:3px}
+button:hover,a:hover{opacity:.78}
+[hidden]{display:none!important}
+header{background:#fbfcf9;position:relative;z-index:2}
+.row{padding:0 var(--edge);display:flex;align-items:center;justify-content:space-between;gap:22px}
+nav{height:49px;font-size:13px;border-bottom:1px solid #112b2014}
+.word{font:bold 24px Georgia;letter-spacing:-1.3px;gap:5px}
+.word img{width:33px;filter:brightness(0) saturate(100%) invert(15%) sepia(10%) saturate(2156%) hue-rotate(99deg) brightness(87%)}
+.links{display:flex;gap:clamp(16px,4vw,68px);height:100%}
+.links button{height:100%;color:#476055;position:relative}
+.links :is([aria-current=true],[aria-current=location]){color:var(--ink);font-weight:600}
+.links :is([aria-current=true],[aria-current=location]):after{content:"";height:2px;background:#20613f;position:absolute;bottom:0;left:0;right:0}
+.triangle{content:"";border:5px solid transparent;border-left:8px solid;border-right:0}
+.local{min-height:60px;background:white;box-shadow:0 1px 0 #0001}
+#sectionName{font-size:clamp(19px,1.8vw,26px);font-weight:650;letter-spacing:-.045em}
+#services{margin-left:auto;font-size:14px;color:#435549;word-spacing:.04em}
+.pill{background:var(--green);color:white;padding:10px 19px;border-radius:40px;font-size:14px;font-weight:550;line-height:1.15}
+#menu{display:none}
+main{position:relative;isolation:isolate;overflow:hidden;flex:1;touch-action:pan-x pinch-zoom;perspective:1150px;color:#fffef9;background:#10291e}
+.media,.shade,#ambient{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;pointer-events:none}
+.media{top:50%;transform:translateY(-50%);backface-visibility:hidden}
+#ambient{background:center/cover url(booking.jpg);filter:blur(28px) brightness(.5);transform:scale(1.14);opacity:0}
+#still{display:none}
+.shade{background:linear-gradient(0deg,rgba(4,18,12,.7),transparent 27%),linear-gradient(90deg,rgba(4,17,9,.55),transparent 68%)}
+main[data-side=right] .shade{background:linear-gradient(0deg,rgba(4,18,12,.65),transparent 27%),linear-gradient(270deg,rgba(5,18,12,.58),transparent 51%)}
+main[data-side=center] .shade{background:linear-gradient(0deg,#03150d9c,transparent 28%)}
+#copy{position:absolute;left:var(--edge);bottom:22%;width:75%;pointer-events:none;transform-origin:left bottom}
+main[data-side=right] #copy{left:auto;right:var(--edge);text-align:right}
+main[data-side=center] #copy{left:0;right:0;bottom:13%;width:100%;text-align:center}
+h1{font-size:clamp(44px,min(6.65vw,11.5vh),116px);margin:0;letter-spacing:-.055em;line-height:1.01;font-weight:650;text-wrap:balance;text-shadow:0 2px 24px #061b1226}
+h1 span{display:block;animation:arrival .78s cubic-bezier(.17,.94,.28,1.15) both}
+h1 span+span{animation-delay:.13s;color:var(--lime)}
+main[data-small=true] h1{font-size:clamp(32px,min(4.8vw,8vh),88px)}
+main[data-side=center] h1{font-size:clamp(22px,2.3vw,40px);letter-spacing:-.04em}
+@keyframes arrival{from{opacity:0;transform:translateY(60px) rotateX(-32deg) scale(.94)}to{opacity:1;transform:none}}
+#bookEnd{pointer-events:auto;margin-top:18px;background:var(--lime);color:var(--ink);padding:14px 24px}
+.controls{position:absolute;bottom:5%;width:100%;font-size:14px;font-weight:500}
+.round{display:grid;place-items:center;width:42px;height:42px;border:1px solid #fff8;border-radius:50%;background:#13251866;backdrop-filter:blur(14px)}
+.round svg{width:18px;height:18px}
+#hint{margin-right:auto}
+#rail{display:flex;gap:7px;align-items:center;position:absolute;left:50%;transform:translateX(-50%);background:#13241980;border:1px solid #ffffff38;border-radius:30px;backdrop-filter:blur(18px);padding:0 16px}
+#rail button{height:38px;width:clamp(24px,3.6vw,64px);position:relative}
+#rail button:before,#rail i{content:"";position:absolute;left:0;right:0;height:4px;border-radius:6px;background:#fff5}
+#rail i{background:var(--lime);transform-origin:0;transform:scaleX(0)}
+#rail button:is([aria-current=true],[aria-current=location]):before{background:#fffb}
+#number{font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#pause .bars{height:13px;width:11px;border-inline:3px solid}
+dialog{background:#fbfcf9;color:var(--ink);padding:24px;border:0;border-radius:20px;max-height:92dvh;width:min(94vw,465px)}
+dialog::backdrop{background:#06160fbb;backdrop-filter:blur(12px)}
+dialog .row{padding:0;gap:12px}
+dialog h2{font-size:26px;letter-spacing:-.045em;margin:0}
+.close{width:32px;height:32px;background:#e8eee8;border-radius:50%;font-size:22px;flex-shrink:0}
+form{display:grid;gap:16px;margin-top:15px}
+label{font-size:14px;font-weight:600;display:grid;gap:7px}
+input,select,textarea{width:100%;min-width:0;padding:11px;border-radius:9px;border:1px solid #bfcec4;background:white;font-weight:400;font-size:16px}
+form p{margin:0;font-size:14px;color:#465c4f;line-height:1.5}
+form .pill{padding:14px}
 
-  <section class="hero service-hero">
-    <div class="hero-inner">
-      <div class="service-scene" aria-hidden="true">
-        <span class="scene-window">✦</span><span class="scene-plant">❧</span>
-      </div>
-      <h1 class="hero-brand">Home and garden.<br>One crew.</h1>
-      <div class="service-picks" aria-label="Choose a service">
-        <button type="button" data-pick="cleaning" aria-pressed="true">Home cleaning</button>
-        <button type="button" data-pick="garden" aria-pressed="false">Garden care</button>
-      </div>
-      <form class="postcode-check" id="postcode-check" action="/book/">
-        <label for="postcode">Check your postcode</label>
-        <div>
-          <input id="postcode" name="postcode" required maxlength="8" autocomplete="postal-code" placeholder="e.g. BA1 2AW">
-          <button class="btn btn-dark" type="submit">Check postcode</button>
-        </div>
-        <p id="postcode-result" role="status"></p>
-        <p>We take requests across the UK. Availability depends on local demand and whether a crew can travel to you. We’ll confirm your options and price after reviewing your request.</p>
-        <div id="property-options" hidden style="display:none">
-          <label for="map-address">Property address (optional)</label>
-          <input id="map-address" autocomplete="street-address">
-          <a id="property-map" target="_blank" rel="noopener noreferrer" hidden>Find this address in Google Maps</a>
-          <a id="continue-service" class="btn btn-outline">Continue to cleaning request</a>
-        </div>
-      </form>
-    </div>
-  </section>
 
-  <section class="bg-white" id="services">
-    <div class="wrap">
-      <p class="label">Cleaning services</p>
-      <h2 class="display">Clean homes.<br />Clear process.</h2>
-      <div class="grid-3">
-        <div class="svc"><div class="svc-bar"></div><h3>Regular Home Cleaning</h3><p>Recurring or one-off cleans to keep your home spotless.</p></div>
-        <div class="svc"><div class="svc-bar"></div><h3>Deep Cleaning</h3><p>A thorough top-to-bottom clean for every surface and corner.</p></div>
-        <div class="svc"><div class="svc-bar"></div><h3>End of Tenancy Cleaning</h3><p>Move-ready cleans designed to help get your deposit back.</p></div>
-        <div class="svc"><div class="svc-bar"></div><h3>Office Cleaning</h3><p>Professional cleans for workplaces and shared spaces.</p></div>
-        <div class="svc"><div class="svc-bar"></div><h3>Move-in / Move-out Cleaning</h3><p>Fresh starts and clean handovers for changing homes.</p></div>
-      </div>
-      <div style="margin-top:3.5rem"><a class="btn btn-dark" href="/book/">Book Now</a></div>
-    </div>
-  </section>
 
-  <section class="bg-soft" id="how">
-    <div class="wrap">
-      <p class="label">How it works</p>
-      <h2 class="display">Three steps. That’s it.</h2>
-      <div class="grid-3" style="margin-top:3.5rem">
-        <div>
-          <div class="step-n">01</div>
-          <h3 style="margin-top:1rem;font-size:1.2rem;font-weight:700">Choose Your Service</h3>
-          <p style="margin-top:.75rem;color:var(--muted);font-size:15px;line-height:1.6">Select the type of cleaning you need.</p>
-        </div>
-        <div>
-          <div class="step-n">02</div>
-          <h3 style="margin-top:1rem;font-size:1.2rem;font-weight:700">Enter Your Location</h3>
-          <p style="margin-top:.75rem;color:var(--muted);font-size:15px;line-height:1.6">Enter your UK postcode and confirm your exact property address.</p>
-        </div>
-        <div>
-          <div class="step-n">03</div>
-          <h3 style="margin-top:1rem;font-size:1.2rem;font-weight:700">Request Your Booking</h3>
-          <p style="margin-top:.75rem;color:var(--muted);font-size:15px;line-height:1.6">Choose your preferred date and time. We’ll confirm availability and payment details.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="bg-white">
-    <div class="wrap">
-      <p class="label">Why Rakecrew</p>
-      <h2 class="display">Built on trust.</h2>
-      <div class="trust-list">
-        <div class="trust-item"><span class="check">✓</span>Trusted Cleaning Professionals</div>
-        <div class="trust-item"><span class="check">✓</span>Clear Pricing</div>
-        <div class="trust-item"><span class="check">✓</span>Easy Online Booking</div>
-        <div class="trust-item"><span class="check">✓</span>Flexible Scheduling</div>
-        <div class="trust-item"><span class="check">✓</span>Dedicated Customer Support</div>
-      </div>
-    </div>
-  </section>
 
-  <section class="garden-tips" id="garden-tips" aria-labelledby="garden-tips-title">
-    <div class="wrap tips-layout">
-      <h2 class="display" id="garden-tips-title">Garden Care Tips</h2>
-      <div>
-        <article class="tip-card" aria-live="polite">
-          <h3 id="tip-question">When should I water my pots?</h3>
-          <details id="tip-details">
-            <summary>Reveal tip</summary>
-            <p id="tip-answer">Feel the compost about a third of the way down. If it feels dry, water the compost around the plant.</p>
-            <a id="tip-source" href="https://www.rhs.org.uk/container-gardening/how-to-water-containers">RHS advice</a>
-          </details>
-        </article>
-        <div class="tip-controls" id="tip-controls" hidden>
-          <button type="button" class="btn btn-outline btn-sm" id="tip-prev">Previous</button>
-          <button type="button" class="btn btn-dark btn-sm" id="tip-next">Next tip</button>
-          <span id="tip-count" aria-live="polite"></span>
-        </div>
-      </div>
-    </div>
-  </section>
+@media(max-width:850px){
+nav{height:47px}#menu{display:flex;width:32px;height:36px;font-size:23px}.word{font-size:22px}
+.links{position:absolute;top:100%;left:0;right:0;display:none;height:auto;background:#fff;padding:14px 5vw 24px;box-shadow:0 14px 32px #0002}
+.links.open{display:grid;gap:0}.links button{height:44px;justify-content:flex-start;font-size:17px}
+.row{gap:12px}.local{display:grid;grid-template-columns:1fr auto;gap:4px;min-height:69px;padding-block:10px}
+#services{margin:0;font-size:12px;line-height:1.3}.local button{grid-area:1/2/3/3;font-size:13px;padding:10px 14px}
+#copy{width:92%;bottom:23%}h1{font-size:clamp(36px,10.7vw,72px)}
+main[data-small=true] h1{font-size:clamp(29px,8.3vw,52px)}
+#number{display:none}#rail{gap:5px;padding:0 10px}#rail button{width:4vw}
+main[data-side=right] #copy{bottom:15%;right:5%;text-align:center;width:90%}
+main[data-side=right] h1{font-size:clamp(21px,5.8vw,37px)}
+main[data-side=center] #copy{bottom:16%}
+main[data-side=center] h1{font-size:clamp(18px,5.1vw,30px)}
+#bookEnd{margin-top:10px;padding:11px 19px}
+#hint{font-size:12px;gap:6px}.round{width:37px;height:37px}
 
-  <section class="band" id="book">
-    <p class="big display">Rakecrew</p>
-    <p>Professional cleaning services. Booked simply.</p>
-    <div class="cta-row">
-      <a class="btn btn-light" href="/book/">Book a Cleaning</a>
-      <a class="btn btn-ghost" href="#contact">Get a Quote</a>
-    </div>
-  </section>
+}
+@media(max-width:540px){#hintText{display:none}#rail button{width:6vw}.controls{bottom:4%}}
+@media(max-height:570px){nav{display:none!important}.local{min-height:49px;display:flex;padding-block:6px}#services{margin-left:auto}.controls{bottom:3%}#copy{bottom:27%}h1{font-size:9vh}main[data-side=center] h1{display:none}#bookEnd{padding:9px 14px}main[data-side=center] #copy{bottom:21%}}
+@media(prefers-reduced-motion:reduce){h1 span{animation:none}}
+@media(max-width:540px){
+ #services{font-size:11px;letter-spacing:-.02em}
+ #sectionName{font-size:18px}
+ .local{gap:4px 6px;min-height:70px}
+ .local button{padding:10px 11px}
+}
+@media(min-aspect-ratio:17/10){
+ main[data-side=center] #copy{bottom:23%;left:var(--edge);text-align:left;width:25%}
+ main[data-side=center] h1{font-size:clamp(21px,2vw,38px)}
+}
+@media(max-height:570px){main[data-side=center] #copy{bottom:24%;left:var(--edge);width:auto}}
+@media(min-width:851px) and (max-height:770px){main[data-side=center] h1{display:none}}
+@media(max-width:850px) and (min-aspect-ratio:4/5){main[data-side=center] h1{display:none}}
+@media(max-width:540px) and (max-height:700px){main[data-side=center] h1{display:none}}
+@media(max-height:570px){nav{display:flex!important;height:35px}.local{min-height:40px;padding-block:3px}.word{font-size:19px}.word img{width:24px}#menu{height:33px}.links.open{max-height:65dvh;overflow:auto}}
+@media(max-width:575px) and (max-height:570px){#services{display:none}}
+#pages{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f4f6f2;scrollbar-width:none}
+#pages::-webkit-scrollbar{display:none}
+main{height:100%;min-height:260px;flex:none}
+#pages.partial main{touch-action:pan-y pinch-zoom}
+header{background:linear-gradient(120deg,#fbfdfdef,#eff6efed);box-shadow:0 2px 24px #13251a12,inset 0 -1px #ffffff91}
+.local{background:linear-gradient(120deg,#ffffffcf,#ffffff85);backdrop-filter:blur(24px) saturate(160%)}
+.links{gap:clamp(14px,2.2vw,41px)}
+.links a{position:relative;color:#45594e}
+.round,#rail,.pill,.studioInvite,dialog{box-shadow:inset 0 1px 1px #ffffff7d,inset 0 -1px 1px #13241624,0 8px 28px #0d271717}
+.round,#rail{backdrop-filter:blur(21px) saturate(150%);background:linear-gradient(145deg,#ffffff31,#15271760);border-color:#ffffff55}
+dialog{background:linear-gradient(135deg,#fffffff5,#f3f9f0ec);backdrop-filter:blur(34px) saturate(155%);border:1px solid #fff8}
+.studioInvite{display:flex;flex-direction:column;align-items:start;justify-content:end;white-space:normal;gap:6px;margin-top:18px;padding:18px;border-radius:18px;min-height:142px;background:linear-gradient(85deg,#042315df,#06281950),url(lavenderwide.jpg) center/cover;color:white;line-height:1.3}
+.studioInvite strong{font-size:21px;letter-spacing:-.04em}
+.studioInvite span{font-size:14px;max-width:30ch}
+.studioInvite b{font-size:13px;color:var(--lime)}
+#cleaning,#about,footer{padding:clamp(44px,7vw,105px) var(--edge)}
+#cleaning h2,#about h2{font-size:clamp(36px,4.8vw,75px);line-height:1.03;letter-spacing:-.06em;margin:15px 0 34px}
+.label{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:600;color:#416348}
+.feature{background:white;display:grid;grid-template-columns:1.18fr 1fr;overflow:hidden;border-radius:30px;box-shadow:0 14px 48px #0a39220a}
+.interior{position:relative;min-height:340px;overflow:hidden}
+.interior img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.feature article{padding:clamp(27px,4vw,66px)}
+.feature h3{margin:0;font-size:clamp(25px,2.15vw,38px);letter-spacing:-.04em}
+.feature p,#about p,details{line-height:1.55;color:#506056}
+.feature .pill{margin-top:24px;padding:15px 20px}
+details{border-bottom:1px solid #d6e2d7;font-size:15px}
+summary{list-style:none;cursor:pointer;padding:14px 0;font-size:16px;font-weight:550;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right;font-size:20px;line-height:1}
+details[open] summary:after{content:'−'}
+details p{margin:0 0 16px}
+#about{background:white;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+#about h2{font-size:clamp(34px,3.4vw,55px);margin-bottom:0}
+#about p{font-size:clamp(17px,1.4vw,23px);max-width:45ch;margin:0}
+footer{background:#0c2b20;color:#f6faee;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;font-size:15px}
+footer .word img{filter:brightness(0) invert(1)}footer .word{font-size:28px}
+footer h3{font-size:16px;margin:0 0 8px}
+footer div{display:flex;align-items:start;gap:14px;flex-direction:column}
+footer a:not(.word),footer button{color:#dcf1de}
+footer .topLink{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:25px;display:flex;flex-direction:row;justify-content:space-between;font-size:14px}
+#cleanModal{font-size:14px}
+#cleanModal h2{font-size:26px}
+#cleanModal form{gap:13px}
+#cleanModal .pill{margin:0}
+@media(max-width:360px){.row{gap:8px}.word{font-size:19px}.word img{width:25px}.local strong{font-size:16px}.feature article{padding:18px}.feature .pill{font-size:13px}}
+@media(min-width:851px) and (max-width:1060px){nav{font-size:12px}.links{gap:13px}.word{font-size:21px}.row{gap:10px}}
+@media(max-width:850px){
+.links a{height:44px;justify-content:start;font-size:17px}.links.open{max-height:65dvh;overflow:auto}
+.feature,#about{grid-template-columns:1fr}
+.interior{min-height:0;aspect-ratio:1.75}
+footer{grid-template-columns:1fr 1fr;gap:27px 13px;font-size:14px}
+footer>div:first-child{grid-column:1/-1}
+footer a{white-space:normal;overflow-wrap:anywhere}
+#about{gap:21px}
+#cleaning h2{margin-bottom:24px}
+}
+@media(max-width:480px){footer{grid-template-columns:1fr}.studioInvite{min-height:126px;padding:14px}#booking{padding:18px}dialog h2{font-size:23px}}
+@media(prefers-reduced-motion:no-preference){.pill,.round,.studioInvite{transition:transform .28s,opacity .25s}.pill:hover,.round:hover,.studioInvite:hover{transform:translateY(-2px);opacity:1}}
+.word{gap:0;letter-spacing:-.055em}
+.word img{width:1.25em;margin-right:-.065em}
+.links{font-size:14px;gap:clamp(20px,3.5vw,58px)}
+.links a:is([aria-current=true],[aria-current=location]):after{background:currentColor}
+main{touch-action:pinch-zoom}
+#pages{overscroll-behavior:none}
+body[data-area=cleaning],#cleaning,#cleanModal{--ink:#0a396a;--green:#0764bb}
+body[data-area=cleaning] header{background:linear-gradient(115deg,#f6fbff,#dfedff);color:var(--ink)}
+body[data-area=cleaning] :is(#services,.links a),#cleaning :is(p,.label,summary),#cleanModal p{color:#245684}
+body[data-area=cleaning] .word img{filter:brightness(0) saturate(100%) invert(19%) sepia(31%) saturate(2160%) hue-rotate(174deg)}
+#cleaning{background:linear-gradient(#e7f2ff,#f6faff);color:var(--ink)}
+#cleaning details{border-color:#d4e4f6}
+#cleaning summary{color:var(--ink)}
+#about{display:flex;min-height:100%;background:linear-gradient(90deg,#0b241b4a,transparent),url(about.jpg) center/cover;color:white}
+.storyCard{max-width:600px;background:linear-gradient(125deg,#0b251ee0,#183b288f);border:1px solid #ffffff50;box-shadow:inset 0 1px #ffffff36,0 16px 60px #11281c24;backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);border-radius:32px;padding:clamp(24px,4vw,64px)}
+#about .label{color:var(--lime)}
+#about p{color:#fbfdf9;font-size:clamp(16px,1.26vw,20px);line-height:1.52;margin:1.05em 0}
+#about .pill{background:var(--lime);color:#102c20;margin-top:12px;padding:14px 20px}
+.reach{min-height:68%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(60px,8vw,120px) var(--edge);background:#fafbf8}
+.reach h2{font-size:clamp(34px,5vw,80px);line-height:1.04;letter-spacing:-.055em;margin:18px auto 28px}
+#contact a{font-size:clamp(20px,2.1vw,33px);margin:7px 0;color:#136241;letter-spacing:-.035em}
+@media(prefers-reduced-motion:no-preference){
+header,.links a,#services,.local button{transition:color .4s,background-color .4s}
+@keyframes lift{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.revealed .storyCard>*,.reach.revealed>*,#cleaning.revealed h2{animation:lift .75s cubic-bezier(.2,.75,.16,1) both}
+.revealed :is(h2){animation-delay:70ms!important}
+.revealed :is(p,a){animation-delay:155ms!important}
+}
+@media(max-width:850px){.links.open{gap:0}.links a{padding-inline:4px}.storyCard{border-radius:22px}#about{background-position:68% center;align-items:end;padding-top:28vh}}
+#careers{min-height:100%;display:flex;align-items:center;justify-content:flex-end;padding:clamp(30px,4vw,70px) var(--edge);background:linear-gradient(90deg,transparent,#06251935),url(careers.png) 34% center/cover}
+.join{max-width:min(560px,46vw);width:100%;padding:clamp(24px,3vw,46px);border:1px solid #fffc;border-radius:32px;background:linear-gradient(140deg,#fffffff0,#ecf5e7c9);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%);box-shadow:0 18px 70px #071e1529}
+.join h2{font-size:clamp(30px,2.65vw,46px);line-height:1.03;letter-spacing:-.055em;margin:12px 0}
+.join p{margin:0 0 20px;line-height:1.44;color:#344c40}
+.join form{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.join form>*{grid-column:1/-1}
+.join label:nth-child(-n+2){grid-column:auto;min-width:0}
+.join :is(input,textarea,select){background:#ffffffd9;border-color:#17392830}
+.join textarea{resize:vertical;min-height:74px}
+.join button{padding:14px}
+.join small{color:#435948;line-height:1.42}
+.join small a{text-decoration:underline;text-underline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ #careers.revealed .join{animation:lift .75s cubic-bezier(.2,.75,.16,1) both}
+ #careers.revealed :is(h2,p,form){animation:lift .68s .16s cubic-bezier(.2,.75,.16,1) both}
+}
+@media(max-width:970px){
+ #careers{background-size:cover,auto 64%;background-position:center,10% top;background-repeat:no-repeat;background-color:#d5e4d9;padding-top:36vh;justify-content:center}
+ .join{max-width:560px;border-radius:24px}
+}
+@media(max-width:550px){
+ #about{background-position:91% center}
+ .join form{grid-template-columns:minmax(0,1fr)}
+ #careers{padding-top:clamp(210px,66vw,360px);background-size:cover,auto 46%;background-position:center,10% top}
+}
+#about{position:relative;isolation:isolate;overflow:hidden;align-items:center;min-height:100%;padding-block:clamp(36px,6vh,80px)}
+.pairFilm,.pairFilm video,.interior video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pairFilm{z-index:-1;background:#11382c}
+.pairFilm video:last-child,.interior video{opacity:0;transition:opacity 1.25s}
+.pairFilm.clean video:last-child,.interior video.ready{opacity:1}
+#about .storyCard{background:linear-gradient(135deg,#081f1bef,#0f2939bd);max-width:650px}
+.studioChoices{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#about .studioChoices a{font-size:15px;letter-spacing:-.02em}
+#about .studioChoices a+a{color:#093965;background:#d9eeff}
+@media(max-width:740px){#about{padding-top:23vh;align-items:end}#about .storyCard{padding:22px}#about .studioChoices{gap:0}#about .studioChoices a{width:100%;justify-content:center}#about p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.pairFilm video:last-child{opacity:1;clip-path:inset(0 0 50% 0)}}
+</style><style>
+form[data-delivery] [hidden]{display:none!important}
+form[data-delivery] [role=status]{font-weight:600;color:#822813}
+form[data-delivery] button:disabled{opacity:.6;cursor:wait}
+#careerForm input[type=file]{font-size:14px;padding:6px;overflow:hidden}
+#careerForm input::file-selector-button{background:#deeddc;border:none;padding:8px 14px;border-radius:20px;color:#143b28;font-weight:600;cursor:pointer;margin-right:12px}
+#careerForm label{min-width:0}
+#careerForm{gap:10px}
+#careerForm input,#careerForm select,#careerForm textarea{padding:9px}
+#careerForm small{font-size:12px}
+.roomLink{display:flex;position:absolute;inset:auto 5% 5%;padding:clamp(16px,2.5vw,31px);background:linear-gradient(115deg,#ffffffed,#edf6ffcc);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 10px 34px #102d4922,inset 0 1px 1px white;border-radius:23px;white-space:normal;justify-content:space-between;font-size:clamp(14px,1.12vw,18px);line-height:1.35;color:#123d68}
+.roomLink strong{display:block;letter-spacing:-.045em;font-size:clamp(23px,2vw,34px);margin-bottom:3px}
+.roomLink b{background:#0866ba;color:white;display:grid;place-items:center;flex:none;border-radius:50%;height:42px;width:42px;font-size:21px}
+.roomLink:hover{opacity:1;background:white}
+.planRooms{display:block;white-space:normal;color:#095da9;font-weight:600;margin:14px 0;line-height:1.45}
+@media(max-width:540px){.interior{aspect-ratio:1.24}.roomLink{bottom:6%}.roomLink b{height:34px;width:34px}}
+.join{padding-block:clamp(22px,2vw,34px)}
+</style>
+<header>
+<nav class="row" aria-label="Main">
+<button aria-label="Rakecrew home" class="word homeLink" aria-label="Rakecrew home"><img src="mark.png" alt="R">akecrew</button>
+<div class="links" id="links"><a href="#about">About us</a><a href="studio.html">Garden Studio</a><a href="#cleaning">Cleaning services</a><a href="#contact">Contact us</a><a href="#careers">Careers</a></div>
+<button id="menu" aria-label="Sections" aria-controls="links" aria-expanded="false">☰</button>
+</nav>
+<div class="row local"><strong id="sectionName">Garden clearing</strong><span id="services">Garden maintenance and planting</span><button class="pill book">Book a visit</button></div>
+</header>
+<div id="pages"><main data-side="left">
+<div id="ambient"></div>
+<video class="media" id="story" src="forward.mp4" preload="auto" muted playsinline poster="welcome.jpg" aria-label="From an overgrown garden to a planted courtyard"></video>
+<video class="media" id="reverse" muted playsinline preload="metadata" hidden src="backward.mp4" aria-hidden="true"></video>
+<img class="media" id="still" src="welcome.jpg" alt="">
+<div class="shade"></div>
+<div id="copy"><h1><span>Tired of your</span><span>messy garden?</span></h1><button hidden id="bookEnd" class="book pill">Book a visit ↗</button></div>
+<div class="row controls">
+<button id="hint"><span class="round"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 1v17m-7-7 7 7 7-7"/></svg></span><span id="hintText">Scroll to play</span></button>
+<div id="rail" aria-label="Story sections"></div>
+<span id="number">01 / 05</span><button class="round" id="pause" aria-label="Play section"><i class="triangle"></i></button>
+</div>
+</main><section id="cleaning" aria-labelledby="cleanTitle">
+<span class="label">Rakecrew cleaning</span>
+<h2 id="cleanTitle">A fresh start indoors.</h2>
+<div class="feature">
+<div class="interior"><img src="interior.png" alt="Sunlit kitchen opening onto the garden" loading="lazy">
+<video data-loop="clean-loop.mp4" aria-hidden="true" muted loop playsinline preload="none"></video><a class="roomLink" href="cleaning.html"><span><strong>Cleaning Studio</strong>Plan your clean, room by room in 3D.</span><b aria-hidden="true">↗</b></a></div>
+<article>
+<h3>What needs a clean?</h3>
+<p>Choose a regular visit or a one-off clean for your home or workplace.</p>
+<details name="services" open><summary>Regular home cleaning</summary><p>Keep on top of dust, floors, kitchen surfaces and bathrooms with visits that fit your routine.</p></details>
+<details name="services"><summary>Deep cleaning</summary><p>Give the team a list of the areas that need extra attention, from skirting boards to the inside of the oven.</p></details>
+<details name="services"><summary>Moving and end of tenancy</summary><p>Prepare the property for a handover or clean your new home before you unpack.</p></details>
+<details name="services"><summary>Office cleaning</summary><p>Plan a clean for desks, shared kitchens, washrooms and meeting spaces.</p></details>
+<button class="pill cleanButton">Request a cleaning quote ↗</button>
+</article>
+</div>
+</section>
+<section id="about">
+<div class="pairFilm" aria-hidden="true">
+<video data-loop="garden-loop.mp4" muted loop playsinline preload="none" poster="about.jpg"></video>
+<video data-loop="clean-loop.mp4" muted loop playsinline preload="none" poster="interior.png"></video>
+</div>
+<div class="storyCard">
+<span class="label">About us</span>
+<h2>Beautiful gardens.<br>Cleaner spaces.<br>Better living.</h2>
+<p>From refreshing your garden to deep cleaning your home or workplace, Rakecrew makes property care simple.</p>
+<p>Choose a one-off transformation or regular care. Tell us what matters to you, room by room or across the garden.</p>
+<strong>Your property. Your priorities. Our crew.</strong>
+<div class="studioChoices"><a class="pill" href="studio.html">Explore Garden Studio ↗</a>
+<a class="pill" href="cleaning.html">Explore Cleaning Studio ↗</a></div>
+</div></section>
+<section id="contact" class="reach">
+<span class="label">Contact us</span>
+<h2>What can we help with?</h2>
+<a href="mailto:sales@rakecrew.com">sales@rakecrew.com ↗</a>
+<a href="tel:+447310287294">07310 287294 ↗</a>
+</section>
+<section id="careers" aria-labelledby="careerTitle">
+<div class="join">
+<span class="label">Careers</span>
+<h2 id="careerTitle">Thank you for your interest in joining Rakecrew.</h2>
+<p>Get in touch with us. Tell us where you’re based and what you’d like to do.</p>
+<form id="careerForm" method="post" action="https://formsubmit.co/ajax/sales@rakecrew.com" enctype="multipart/form-data" data-delivery="careers">
+<label>Your name<input name="applicant" autocomplete="name" required maxlength="85"></label>
+<label>Email address<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+<label>Area of interest<select name="role"><option>Garden care</option><option>Cleaning</option><option>Both services</option><option>Other</option></select></label>
+<label>Message<textarea name="message" required maxlength="550" rows="3" placeholder="Your experience, location and availability"></textarea></label>
+<label>CV (optional) · PDF or DOCX, up to 5 MB<input name="attachment" id="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+<input type="hidden" name="_subject" value="Rakecrew | Careers enquiry"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button type="submit" class="pill">Send application →</button>
+<small>Your application and any CV go to sales@rakecrew.com via FormSubmit.</small></form></div>
+</section>
+<footer>
+<div><button class="word homeLink" aria-label="Rakecrew home"><img src="mark.png" alt="R">akecrew</button></div>
+<div><h3>Explore</h3><button class="homeLink">Garden care</button><a href="studio.html">Garden Studio</a><a href="#cleaning">Cleaning</a><a href="cleaning.html">Cleaning Studio</a><a href="#about">About us</a><a href="#careers">Careers</a></div>
+<div><h3>Contact us</h3><a href="mailto:sales@rakecrew.com">Email us ↗</a><a href="mailto:sales@rakecrew.com">sales@rakecrew.com</a><a href="tel:+447310287294">07310 287294</a></div>
+<div class="topLink"><span>© Rakecrew</span><button class="homeLink">Back to top ↑</button></div>
+</footer>
+</div>
+<dialog id="cleanModal" aria-labelledby="cleanLabel">
+<div class="row"><h2 id="cleanLabel">Request a cleaning quote</h2><button class="close" aria-label="Close cleaning form">×</button></div>
+<a class="planRooms" href="cleaning.html">Prefer to choose tasks in 3D? Open Cleaning Studio ↗</a>
+<form method="post" action="https://formsubmit.co/ajax/sales@rakecrew.com" enctype="multipart/form-data" data-delivery="cleaning"><label>Your name<input name="name" required maxlength="85" autocomplete="name"></label><label>Email address<input name="email" type="email" required maxlength="150" autocomplete="email"></label><label>Cleaning service<select id="cleanType" name="service"></select></label>
+<label>Postcode<input required id="cleanPost" name="postcode" autocomplete="postal-code" maxlength="12" placeholder="Your UK postcode"></label>
+<label>Tell us about your space<textarea id="cleanNotes" name="notes" rows="4" maxlength="500" placeholder="Rooms, frequency and any preferred dates"></textarea></label>
+<p>Your details go to sales@rakecrew.com via FormSubmit.</p><input type="hidden" name="_subject" value="Rakecrew | Cleaning quote"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button class="pill" type="submit">Request a quote →</button></form></dialog>
 
-  <section class="bg-white" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 class="display" id="contact-title">Contact Us</h2>
-      <a class="contact-number" href="tel:+447310287294">07310 287294</a>
-      <div class="cta-row contact-actions">
-        <a class="btn btn-dark" href="https://wa.me/447310287294">Open WhatsApp</a>
-        <a class="btn btn-outline" href="sms:+447310287294">Open Messages</a>
-      </div>
-    </div>
-  </section>
 
-  <footer>
-    <div class="foot-grid">
-      <div>
-        <div class="brand" style="margin-bottom:.75rem">
-          <img src="/logo.png" alt="" width="28" height="28" style="border-radius:6px" />
-          Rakecrew
-        </div>
-        <p style="font-size:14px;color:var(--muted);max-width:16rem;line-height:1.5">Professional cleaning services. Booked simply.</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="#services">Cleaning Services</a></li>
-          <li><a href="/book/">Book a Cleaning</a></li>
-          <li><a href="#contact">Request a Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:sales@rakecrew.com">sales@rakecrew.com</a></li>
-          <li><a href="https://wa.me/447310287294">WhatsApp 07310 287294</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copy">© <span id="y"></span> Rakecrew. All rights reserved.</div>
-  </footer>
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+<dialog id="booking" aria-labelledby="visit"><div class="row"><h2 id="visit">Book your garden visit</h2><button class="close" aria-label="Close booking">×</button></div>
+<a class="studioInvite" href="studio.html"><strong>See your garden in 3D ↗</strong><span>Set out your lawn, add planting and show us what needs clearing.</span><b>Explore Garden Studio</b></a>
+<form method="post" action="https://formsubmit.co/ajax/sales@rakecrew.com" enctype="multipart/form-data" data-delivery="garden"><label>Your name<input name="name" required maxlength="85" autocomplete="name"></label><label>Email address<input name="email" type="email" required maxlength="150" autocomplete="email"></label><label>What does your garden need?<select id="work" name="service"><option>Garden tidy-up</option><option>Grass cutting and weeding</option><option>Patio washing</option><option>Garden waste removal</option><option>Hedge trimming</option><option>Planting</option></select></label>
+<label>Postcode<input id="postcode" name="postcode" autocomplete="postal-code" maxlength="12" placeholder="Your UK postcode" required></label>
+<label>Preferred date (optional)<input id="date" name="preferred_date" type="date"></label>
+<label>Anything else? (optional)<textarea id="notes" name="notes" maxlength="400" rows="2" placeholder="Tell us about your garden"></textarea></label><p>Your details go to sales@rakecrew.com via FormSubmit. We’ll confirm availability separately.</p><input type="hidden" name="_subject" value="Rakecrew | Garden visit"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button type="submit" class="pill">Request a visit →</button>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+const video=$('#story'), still=$('#still'), stage=$('main'), rail=$('#rail'), links=$('#links')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const chapters=[
+ [0,'Overview','Garden clearing','Garden maintenance and planting','welcome'],
+ [18.6,'Garden care','Garden care','Grass cutting · Weeding · Patio washing','cutting'],
+ [28.85,'Finishing touches','Finishing touches','Waste removal · Hedge trimming','sack'],
+ [35.42,'Planting','Courtyard planting','Planting · Beds and borders','lavender'],
+ [43.4,'Your visit','Book your garden visit','Choose the care your garden needs','brand']
+]
+const last=1263/24
+const stops=chapters.map(c=>c[0]).concat(last)
+const cues=[
+ [0,'Tired of your','messy garden?'],
+ [2.85,'Call in Rakecrew.','Take back your weekend.','right'],
+ [7.22,'',''],
+ [10.6,'',''],
+ [17.58,'Fresh cuts.','Clean edges.'],
+ [20.94,'Weeds out,','roots and all.','right'],
+ [23.1,'Patio washing.','', 'right'],
+ [25.98,'',''],
+ [26.5,'Garden waste,','cleared away.'],
+ [30.12,'Hedges,','trimmed to shape.','right'],
+ [32.82,'',''],
+ [34.96,'A little lavender.','A whole new corner.','right'],
+ [38.44,'',''],
+ [42.63,'Book your garden','visit with Rakecrew.'],
+ [47.12,'','','center'],
+ [50.93,'Book your garden visit with Rakecrew.','','center']
+]
+// Horizontal framing follows the action on tall screens.
+const focus=[[0,75],[2.58,74],[3.1,20],[7.05,20],[7.6,55],[10,54],[12,51],[15,46],[17.2,71],[18.4,95],[20.6,83],[20.94,48],[22.7,47],[23.2,35],[25.8,42],[26.5,49],[30,51],[32.4,61],[33,50],[35,50],[36.1,37],[36.85,34],[37.4,55],[38,46],[40,54],[41.7,44],[43.8,50],[45.9,84],[46.94,84],[47.75,43],[51,28],[52.875,61],[53.55,67],[54,61],[54.4,53],[54.7,55],[55.2,57],[55.85,50],[58,50]]
+const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>clamp(x)**2*(3-2*clamp(x))
+function follow(t){
+ if(t>=34.7)t+=5.25
+ const i=focus.findIndex(([a])=>a>t)
+ if(i<1)return 50
+ const [a,x]=focus[i-1],[b,y]=focus[i]
+ return x+(y-x)*ease((t-a)/(b-a))
+}
+for(const [i,c] of chapters.entries()){
+ const b=document.createElement('button')
+ b.dataset.go=i;b.setAttribute('aria-label',c[1]);b.append(document.createElement('i'));rail.append(b)
+}
+let segment=-1,caption=-1,limit=0,mode='idle',request=0,failed=false,t=0
+const staticMode=()=>reduce.matches||failed
+function paint(time){
+ t=Math.min(last,Math.max(0,time))
+ const fixed=staticMode(),i=chapters.findLastIndex(([a])=>t>=a-.001)
+ if(segment!==i){
+ segment=i
+ $('#sectionName').textContent=chapters[i][2]
+ $('#services').textContent=chapters[i][3]
+ $('#number').textContent='0'+(i+1)+' / 05'
+ $$('[data-go]').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.go)===i))
+ }
+ const playing=mode==='play'||mode==='reverse'
+ $('#hint').setAttribute('aria-label',t>=last-.02?'Cleaning':mode==='reverse'?'Skip to previous section':playing?'Skip to next section':'Play next section')
+ $('#hintText').textContent=t>=last-.02?'Cleaning':mode==='reverse'?'Skip back':playing?'Skip ahead':t===0?'Scroll to play':'Scroll to play'
+ $('#hint svg').style.transform=''
+ $('#pause i').className=playing?'bars':'triangle'
+ $('#pause').setAttribute('aria-label',playing?'Pause':t>=last-.02?'Replay story':'Play section')
+ $('#pause').hidden=fixed
+ for(let j=0;j<5;j++)rail.children[j].firstChild.style.transform='scaleX('+clamp((t-stops[j])/(stops[j+1]-stops[j]))+')'
+ const k=fixed?[0,4,8,11,cues.length-1][i]:cues.findLastIndex(([a])=>t>=a)
+ const [at,line,accent,side='left']=cues[k]
+ if(k!==caption){
+ caption=k;stage.dataset.side=side;stage.dataset.small=k!==0
+ const title=$('h1');title.replaceChildren()
+ for(const text of [line,accent])if(text){const span=document.createElement('span');span.textContent=text;title.append(span)}
+ $('#bookEnd').hidden=k!==cues.length-1
+ }
+ const approaching=cues[k+1]?.[0]??99
+ $('#copy').style.opacity=fixed?1:clamp((approaching-t)/.32)
+ $('.shade').style.opacity=line?1:.55
+ video.hidden=fixed||activeVideo!==video;reverseVideo.hidden=fixed||activeVideo!==reverseVideo;still.style.display=fixed?'block':'none'
+ const shot=fixed?still:activeVideo
+ if(fixed&&still.getAttribute('src')!==chapters[i][4]+'.jpg')still.src=chapters[i][4]+'.jpg'
+ const portrait=clamp((1.05-innerWidth/stage.clientHeight)*2)
+ const phone=fixed?0:ease((t-2.64)/.46)*(1-ease((t-7.02)/.46))
+ const logo=ease((t-49.55)/1.2)*clamp((.74-innerWidth/stage.clientHeight)*3)
+ const wide=ease((t-49.55)/1.2)*clamp((innerWidth/stage.clientHeight-2.3)*1.6)
+ const depth=fixed?0:40*ease(t/2.75)*(1-ease((t-2.8)/.6))+40*ease((t-31)/4)*(1-ease((t-35)/4))+49*ease((t-39.75)/2.5)*(1-ease((t-42.75)/4))
+ shot.style.objectPosition=(fixed?[75,91,49,46,50][i]:follow(t))+'% center'
+ shot.style.height=(100-phone*portrait*52-logo*33)+'%'
+ shot.style.transform='translateY(-50%) translateZ('+depth+'px) scale('+(1-.29*wide)+')'
+ shot.style.maskImage=logo?'linear-gradient(transparent,black '+logo*18+'%,black '+(100-logo*18)+'%,transparent)':'none'
+ if(wide)shot.style.maskImage='linear-gradient(90deg,transparent,black 18%,black 82%,transparent)'
+ $('#ambient').style.backgroundImage=t>46?'url(foliage.jpg)':'url(booking.jpg)'
+ $('#ambient').style.opacity=Math.max(wide,logo,phone*portrait)
+}
+const pages=$('#pages'), reverseVideo=$('#reverse'), cleaning=$('#cleaning')
+let activeVideo=video,pausedDirection=1
+function durations(){
+ try{
+ const saved=JSON.parse(localStorage.getItem('rakecrew.durations.v1'))
+ if(Array.isArray(saved)&&saved.length===5&&saved.every(x=>Number.isFinite(x)&&x>0))return saved
+ }catch{}
+ return stops.slice(1).map((end,i)=>end-stops[i])
+}
+function halt(){
+ cancelAnimationFrame(request)
+ for(const player of [video,reverseVideo]){player.onplaying=null;player.pause();player.playbackRate=1}
+ mode='idle';paint(t)
+}
+function jump(time){
+ halt()
+ pausedDirection=1
+ activeVideo=video
+ if(!staticMode())video.currentTime=time
+ paint(time)
+}
+function movePage(top){
+ halt();menu(false)
+ pages.scrollTo({top,behavior:reduce.matches?'instant':'smooth'})
+}
+function explore(){movePage(stage.offsetHeight)}
+function run(dir){
+ if(dir>0&&t>=last-.02){explore();return}
+ if(dir<0&&t<=.01){jump(0);return}
+ const target=dir>0?'play':'reverse'
+ if(mode===target){jump(limit);return}
+ halt()
+ pausedDirection=dir
+ const index=dir>0?segment:Math.max(0,stops.findLastIndex(x=>x<t-.01))
+ limit=stops[dir>0?index+1:index]
+ if(staticMode()){jump(dir>0&&index>=3?last:dir<0&&t>=last-.02?stops[3]:limit);return}
+ mode=target
+ const player=dir>0?video:reverseVideo
+ const speed=(stops[index+1]-stops[index])/durations()[index]
+ player.playbackRate=Math.min(4,Math.max(.25,speed))
 
-    const postcodeForm = document.getElementById('postcode-check');
-    const postcodeInput = document.getElementById('postcode');
-    const postcodeResult = document.getElementById('postcode-result');
-    const propertyOptions = document.getElementById('property-options');
-    const mapAddress = document.getElementById('map-address');
-    const mapLink = document.getElementById('property-map');
-    const continueLink = document.getElementById('continue-service');
-    const lookupButton = postcodeForm.querySelector('button');
-    const picks = document.querySelectorAll('[data-pick]');
-    let confirmedPostcode = '';
-    let lookupVersion = 0;
+ const desired=dir>0?t:last-t
+ if(Math.abs(player.currentTime-desired)>.005)player.currentTime=desired
+ function tick(){
+ if(mode!==target)return
+ const now=dir>0?player.currentTime:last-player.currentTime
+ if(dir*(now-limit)>=-.006||player.ended){
+ player.currentTime=dir>0?limit:last-limit
+ t=limit;pausedDirection=1;halt();return
+ }
+ paint(now);request=requestAnimationFrame(tick)
+ }
+ player.onplaying=()=>{
+ player.onplaying=null
+ if(mode!==target)return
+ activeVideo=player;tick()
+ }
+ player.play().catch(err=>{if(err.name!=='AbortError'&&mode===target)jump(limit)})
+}
+function advance(){run(1)}
+function back(){run(-1)}
+function toggle(){
+ if(mode!=='idle')halt()
+ else if(t>=last-.02){jump(0);advance()}
+ else run(pausedDirection)
+}
+function menu(open){
+ links.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)
+ $('#menu').textContent=open?'×':'☰'
+}
+$('#menu').onclick=()=>menu(!links.classList.contains('open'))
+function garden(i=0){
+ menu(false)
+ const origin=pages.scrollTop
+ jump(staticMode()&&i===4?last:stops[i])
+ if(origin){document.body.dataset.area='';pageInfo();movePage(0)}
+}
+for(const b of $$('[data-go]'))b.onclick=()=>garden(+b.dataset.go)
+for(const b of $$('.homeLink'))b.onclick=()=>garden()
+for(const a of $$('a[href^="#"]'))a.onclick=e=>{
+ e.preventDefault()
+ const section=$(a.getAttribute('href'))
+ movePage(section.getBoundingClientRect().top-pages.getBoundingClientRect().top+pages.scrollTop)
+}
+const areas=['cleaning','about','contact','careers'].map(id=>document.getElementById(id))
+const context={
+ cleaning:['Cleaning services','Home · Moving · Office','Get a quote'],
+ about:['About us','Home and garden care','Garden Studio'],
+ contact:['Contact us','sales@rakecrew.com','Email us'],
+ careers:['Careers','Garden care · Cleaning','Enquire']
+}
+function pageInfo(){
+ pages.classList.toggle('partial',pages.scrollTop>0)
+ const y=pages.getBoundingClientRect().top+pages.clientHeight*.43
+ const area=areas.filter(el=>el.getBoundingClientRect().top<=y).at(-1)?.id||'garden'
+ if(document.body.dataset.area===area)return
+ document.body.dataset.area=area
+ pages.classList.toggle('below',area!=='garden')
+ const [name,services,cta]=context[area]||[chapters[segment][2],chapters[segment][3],'Book a visit']
+ $('#sectionName').textContent=name
+ $('#services').textContent=services
+ $('.local button').textContent=cta
+ for(const a of $$('#links a'))a.setAttribute('aria-current',a.hash==='#'+area?'location':'false')
+}
+const reveal=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}
+},{root:pages,threshold:.08})
+areas.forEach(el=>reveal.observe(el))
+const promoMotion=matchMedia('(prefers-reduced-motion: reduce)')
+for(const container of $$('.pairFilm,.interior')){
+ const clips=[...container.querySelectorAll('video[data-loop]')]
+ let inView=false,timer
+ function sync(){
+  clearInterval(timer)
+  const play=inView&&!document.hidden&&!promoMotion.matches&&!navigator.connection?.saveData
+  for(const clip of clips){
+   if(!play){clip.pause();continue}
+   if(!clip.src)clip.src=clip.dataset.loop
+   clip.play().then(()=>clip.classList.add('ready')).catch(()=>{})
+  }
+  if(play&&clips.length===2)timer=setInterval(()=>container.classList.toggle('clean'),8000)
+ }
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()},{root:pages}).observe(container)
+ promoMotion.addEventListener('change',sync)
+ document.addEventListener('visibilitychange',sync)
+}
+pages.addEventListener('scroll',pageInfo,{passive:true})
+$('#pause').onclick=toggle
+$('#hint').onclick=()=>{if(mode!=='idle')jump(limit);else advance()}
+const busy=()=>$('dialog[open]')||links.classList.contains('open')
+function skip(dir){
+ if(pages.scrollTop>0){if(dir<0)movePage(0);return}
+ if(dir>0&&t>=last-.01){explore();return}
+ const at=stops.findIndex(s=>s>t+.01)
+ const index=dir>0?at:t>=last-.01?4:segment-1
+ jump(stops[Math.max(0,index)])
+}
+let lastWheel=-Infinity,axis='',direction=0,distance=0,triggered=false,previous=0,lastHit=-Infinity
+window.addEventListener('wheel',e=>{
+ if(busy()||e.ctrlKey||e.metaKey)return
+ const now=performance.now(),horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)
+ const raw=horizontal?e.deltaX:e.deltaY
+ if(!raw)return
+ const magnitude=Math.abs(raw)*(e.deltaMode===1?18:e.deltaMode===2?innerHeight:1)
+ const dir=Math.sign(raw),nextAxis=horizontal?'x':'y'
+ const gap=now-lastWheel
+ lastWheel=now
+ if(pages.scrollTop>0){triggered=true;previous=magnitude;axis=nextAxis;direction=dir;return}
+ e.preventDefault()
+ const notch=!horizontal&&(e.deltaMode!==0||[100,120].includes(magnitude))&&gap>=45
+ const renewed=now-lastHit>195&&magnitude>14&&magnitude>previous*2.3
+ if(gap>145||notch||renewed||(axis===nextAxis&&dir!==direction&&magnitude>6)){
+   distance=0;triggered=false;direction=dir;axis=nextAxis
+ }
+ previous=magnitude
+ if(triggered||axis!==nextAxis||dir!==direction)return
+ distance+=magnitude
+ if(distance<(horizontal?38:5))return
+ triggered=true;lastHit=now
+ if(horizontal)skip(dir)
+ else run(dir)
+},{passive:false})
+let touch
+stage.addEventListener('touchstart',e=>{
+ const a=e.touches[0]
+ touch=e.touches.length===1&&pages.scrollTop<1?[a.clientX,a.clientY]:null
+},{passive:true})
+stage.addEventListener('touchcancel',()=>touch=null)
+stage.addEventListener('touchend',e=>{
+ if(!touch||busy())return
+ const dx=touch[0]-e.changedTouches[0].clientX,dy=touch[1]-e.changedTouches[0].clientY
+ touch=null
+ if(Math.max(Math.abs(dx),Math.abs(dy))<28)return
+ if(e.cancelable)e.preventDefault()
+ if(Math.abs(dx)>Math.abs(dy))skip(Math.sign(dx))
+ else run(Math.sign(dy))
+},{passive:false})
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape')menu(false)
+ if(e.target.matches?.('input,textarea,select')||busy()||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='Home'){garden();e.preventDefault();return}
+ if(pages.scrollTop>0){
+ if(['ArrowUp','ArrowDown','PageUp','PageDown','End'].includes(e.key)){
+ const d=e.key==='End'?pages.scrollHeight:(e.key.endsWith('Up')?-1:1)*(e.key.startsWith('Page')?pages.clientHeight*.85:85)
+ movePage(pages.scrollTop+d);e.preventDefault()
+ }
+ return
+ }
+ if(e.repeat)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')skip(e.key==='ArrowRight'?1:-1)
+ else if(['ArrowDown','PageDown'].includes(e.key))advance()
+ else if(['ArrowUp','PageUp'].includes(e.key))back()
+ else if(e.key==='End')jump(last)
+ else if(e.key===' '&&!e.target.matches('button,a,summary'))toggle()
+ else return
+ e.preventDefault()
+})
+const cleanModal=$('#cleanModal')
+for(const title of $$('#cleaning summary'))$('#cleanType').add(new Option(title.textContent))
+$('.cleanButton').onclick=()=>{
+ menu(false);halt()
+ const selected=$$('#cleaning details').findIndex(x=>x.open)
+ $('#cleanType').selectedIndex=Math.max(0,selected)
+ cleanModal.showModal()
+}
+window.addEventListener('resize',()=>{paint(t);pageInfo()})
+reduce.onchange=()=>jump(segment===4?last:stops[segment])
+reverseVideo.onerror=()=>{if(mode==='reverse')jump(limit)}
+video.onerror=()=>{failed=true;jump(stops[Math.max(0,segment)])}
+document.onvisibilitychange=()=>{if(document.hidden)halt()}
+const booking=$('#booking')
 
-    function updatePropertyLinks() {
-      const next = postcodeForm.getAttribute('action');
-      continueLink.textContent = next.includes('garden-studio')
-        ? 'Plan your garden request' : 'Continue to cleaning request';
-      continueLink.href = next + '?postcode=' + encodeURIComponent(confirmedPostcode);
-      const address = mapAddress.value.trim();
-      mapLink.hidden = !address;
-      if (address) {
-        const map = new URL('https://www.google.com/maps/search/');
-        map.search = new URLSearchParams({ api: '1', query: address + ', ' + confirmedPostcode + ', UK' });
-        mapLink.href = map.href;
-      } else {
-        mapLink.removeAttribute('href');
-      }
-    }
 
-    picks.forEach(button => button.addEventListener('click', () => {
-      picks.forEach(pick => pick.setAttribute('aria-pressed', String(pick === button)));
-      postcodeForm.setAttribute('action', button.dataset.pick === 'garden'
-        ? '/garden-studio/' : '/book/');
-      if (confirmedPostcode) updatePropertyLinks();
-    }));
-    mapAddress.addEventListener('input', updatePropertyLinks);
-    continueLink.addEventListener('click', () => {
-      if (!continueLink.pathname.includes('/book/')) return;
-      try {
-        sessionStorage.removeItem('rakecrew.cleaningAddress');
-        if (mapAddress.value.trim().length > 3) {
-          sessionStorage.setItem('rakecrew.cleaningAddress', JSON.stringify({
-            postcode: confirmedPostcode, address: mapAddress.value.trim(),
-          }));
-        }
-      } catch { /* The booking form still accepts manual address entry. */ }
-    });
-    postcodeInput.addEventListener('input', () => {
-      lookupVersion++;
-      confirmedPostcode = '';
-      postcodeResult.textContent = '';
-      propertyOptions.hidden = true;
-      propertyOptions.style.display = 'none';
-      lookupButton.disabled = false;
-      postcodeInput.setCustomValidity('');
-    });
-    postcodeForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      const version = ++lookupVersion;
-      const postcode = postcodeInput.value.toUpperCase().replace(/\s/g, '');
-      if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(postcode)) {
-        postcodeInput.setCustomValidity('Enter a UK postcode, for example BA1 2AW.');
-        postcodeInput.reportValidity();
-        return;
-      }
 
-      lookupButton.disabled = true;
-      postcodeResult.textContent = 'Looking up your postcode…';
-      try {
-        const response = await fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(postcode), {
-          signal: AbortSignal.timeout(8000),
-        });
-        if (version !== lookupVersion) return;
-        if (response.status === 404) {
-          postcodeResult.textContent = 'We couldn’t find that postcode. Check it and try again.';
-          return;
-        }
-        if (!response.ok) throw new Error('Postcode lookup unavailable');
-        const { result } = await response.json();
-        if (version !== lookupVersion) return;
-        confirmedPostcode = result.postcode;
-        postcodeResult.textContent = 'Postcode found. Continue to tell us what you need.';
-        propertyOptions.hidden = false;
-        propertyOptions.style.display = 'grid';
-        updatePropertyLinks();
-      } catch {
-        if (version === lookupVersion) {
-          postcodeResult.textContent = 'The postcode lookup is temporarily unavailable. Try again or contact us.';
-        }
-      } finally {
-        if (version === lookupVersion) lookupButton.disabled = false;
-      }
-    });
-
-    const question = document.getElementById('tip-question');
-    const answer = document.getElementById('tip-answer');
-    const source = document.getElementById('tip-source');
-    const details = document.getElementById('tip-details');
-    const count = document.getElementById('tip-count');
-    const tips = [
-      [question.textContent, answer.textContent, source.href],
-      ['How can I keep moisture in my borders?',
-        'Cover bare soil with organic mulch to slow evaporation and suppress weeds.',
-        'https://www.rhs.org.uk/soil-composts-mulches/mulch'],
-      ['Should I cut the lawn short in summer?',
-        'Raise the mower blade during dry spells. Longer grass is better able to cope with drought.',
-        'https://www.rhs.org.uk/lawns/mowing'],
-      ['Where should I aim the watering can?',
-        'Water the soil around the roots so moisture reaches the part of the plant that needs it.',
-        'https://www.rhs.org.uk/garden-jobs/garden-watering-methods'],
-    ];
-    const seasons = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer',
-      'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'];
-    const ukMonth = Number(new Intl.DateTimeFormat('en-GB', {
-      month: 'numeric', timeZone: 'Europe/London',
-    }).format(new Date())) - 1;
-    const seasonalStart = { winter: 1, spring: 1, summer: 2, autumn: 1 };
-    const day = new Intl.DateTimeFormat('en-CA', {
-      dateStyle: 'short', timeZone: 'Europe/London',
-    }).formatToParts(new Date());
-    const calendar = Object.fromEntries(day.map(part => [part.type, part.value]));
-    const pair = Math.floor(Date.UTC(2000 + Number(calendar.year), calendar.month - 1, calendar.day) / 172800000);
-    const start = (seasonalStart[seasons[ukMonth]] + pair) % tips.length;
-    let current = 0;
-
-    function showTip() {
-      const [prompt, response, url] = tips[(start + current) % tips.length];
-      details.open = false;
-      question.textContent = prompt;
-      answer.textContent = response;
-      source.href = url;
-      count.textContent = (current + 1) + ' of ' + tips.length;
-    }
-
-    document.getElementById('tip-prev').addEventListener('click', () => {
-      current = (current + tips.length - 1) % tips.length;
-      showTip();
-    });
-    document.getElementById('tip-next').addEventListener('click', () => {
-      current = (current + 1) % tips.length;
-      showTip();
-    });
-    showTip();
-    const controls = document.getElementById('tip-controls');
-    controls.hidden = false;
-  </script>
-</body>
-</html>
+for(const b of $$('.close'))b.onclick=()=>b.closest('dialog').close()
+for(const b of $$('.book'))b.onclick=()=>{
+ menu(false);halt()
+ if(b.closest('.local')&&pages.classList.contains('below')){
+ const area=document.body.dataset.area
+ if(area==='cleaning')$('.cleanButton').click()
+ else if(area==='about')location.href='studio.html'
+ else if(area==='careers')$('#careerForm input').focus()
+ else $('#'+area+' a').click()
+ return
+ }
+ $('#work').selectedIndex=[0,1,3,5,0][segment]
+ const now=new Date()
+ $('#date').min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+ booking.showModal()
+}
+const cv=$('#cv')
+cv.onchange=()=>{
+ const file=cv.files[0]
+ cv.setCustomValidity(!file?'':!/\.(pdf|docx)$/i.test(file.name)?'Choose a PDF or DOCX file.':!file.size?'This file is empty.':file.size>5000000?'Choose a CV of 5 MB or less.':'')
+ if(!cv.validity.valid)cv.reportValidity()
+}
+paint(0);pageInfo()
+function openDestination(){
+if(location.hash==='#leaf'){movePage(0);jump(staticMode()?last:47.25);return}
+const destination=areas.find(a=>'#'+a.id===location.hash)
+if(destination)requestAnimationFrame(()=>movePage(destination.getBoundingClientRect().top-pages.getBoundingClientRect().top+pages.scrollTop))
+else if(!location.hash&&pages.scrollTop)garden()
+}
+window.addEventListener('hashchange',openDestination)
+if(location.hash)openDestination()
+</script>
+<script src="delivery.js?v=2"></script></html>
