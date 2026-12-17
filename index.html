@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-avmqTszRsdPDmicHmPP6TDc11qyo7WTY4bACzwqBIok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qHZubJLHU47ss5gtrU/VERbmr4e9eo+vTT77IYgmVps='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfcf9">
 <link rel="icon" href="mark.png">
@@ -237,11 +237,20 @@ header,.links a,#services,.local button{transition:color .4s,background-color .4
 #about .studioChoices a+a{color:#093965;background:#d9eeff}
 @media(max-width:740px){#about{padding-top:23vh;align-items:end}#about .storyCard{padding:22px}#about .studioChoices{gap:0}#about .studioChoices a{width:100%;justify-content:center}#about p{font-size:15px}}
 #about .pairFilm :is(video,img){object-position:74% center}
-#about .storyCard{max-width:min(46vw,630px)}
+@media(min-width:1001px){
+ #about{padding-inline:5vw;background:linear-gradient(115deg,#09231e,#133b32 58%,#0d2828)}
+ #about:before{content:"";position:absolute;inset:-8%;z-index:-2;background:var(--grounds,none) center/cover;filter:blur(48px);opacity:.44}
+ #about .storyCard{width:40vw;max-width:680px;padding:clamp(28px,3vw,64px)}
+ #about .pairFilm{inset:50% 2.7vw auto auto;transform:translateY(-50%);width:56vw;height:36vw;border-radius:32px;overflow:hidden;box-shadow:0 24px 75px #061a1b42}
+ #about .pairFilm :is(video,img){object-position:50% center}
+ #about .studioChoices{gap:8px}
+ #about .studioChoices a{padding:13px 14px;font-size:clamp(13px,1.02vw,16px)}
+}
 @media(max-width:1000px){
  #about{padding-top:clamp(225px,56vw,485px);align-items:start;background:#10352d}
  #about .storyCard{max-width:680px;width:100%;margin:auto}
- .pairFilm{height:clamp(300px,68vw,600px);mask-image:linear-gradient(black 72%,transparent)}
+ .pairFilm{height:clamp(224px,62vw,580px);mask-image:linear-gradient(black 82%,transparent)}
+ #about .pairFilm :is(video,img){object-position:50% center}
 }
 @media(prefers-reduced-motion:reduce){.pairFilm video,.interior video{transition:none}}
 </style><style>
@@ -301,8 +310,8 @@ form[data-delivery] button:disabled{opacity:.6;cursor:wait}
 </section>
 <section id="about">
 <div class="pairFilm" aria-hidden="true">
-<img data-image="grounds.jpg" alt="">
-<video data-loop="portfolio.mp4" muted loop playsinline preload="none"></video>
+<img data-image="grounds.jpg?v=2" alt="">
+<video data-loop="portfolio.mp4?v=2" muted loop playsinline preload="none"></video>
 </div>
 <div class="storyCard">
 <span class="label">About us</span>
@@ -630,7 +639,9 @@ const near=new IntersectionObserver(entries=>{
    const target=entry.target
    if(target.id==='careers')target.style.setProperty('--career-photo','url(careers.png)')
    else{
-     target.querySelector('img').src=target.querySelector('img').dataset.image
+     const poster=target.querySelector('img')
+     poster.src=poster.dataset.image
+     if(target.matches('.pairFilm'))target.parentElement.style.setProperty('--grounds','url(grounds.jpg?v=2)')
      const clip=target.querySelector('video')
      if(!reduce.matches&&!conserve&&!clip.src){
        clip.preload='metadata'
