@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KsFt8lf/+Rgrj4EYJImLSAdp6SIqwDv7JDVHPYDXTTY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-avmqTszRsdPDmicHmPP6TDc11qyo7WTY4bACzwqBIok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfcf9">
 <link rel="icon" href="mark.png">
@@ -484,7 +484,7 @@ function durations(){
 }
 function halt(){
  cancelAnimationFrame(request)
- for(const player of [video,reverseVideo]){player.onplaying=null;player.pause();player.playbackRate=1}
+ for(const player of [video,reverseVideo]){player.onplaying=null;player.onseeked=null;player.pause();player.playbackRate=1}
  mode='idle';paint(t)
 }
 function jump(time){
@@ -536,11 +536,41 @@ function run(dir){
  if(Math.abs(now-t)>.0001||player.hidden)paint(now)
  request=requestAnimationFrame(tick)
  }
+ // Make the first reverse frames visible even on a cold range request.
+ const start=t,started=performance.now()
+ function bufferedStep(now){
+   if(mode!==target||activeVideo!==video)return
+   const next=Math.max(limit,start-(now-started)*player.playbackRate/1000)
+   if(!video.seeking&&t-next>=1/24){
+     const spans=video.buffered
+     let cached=false
+     for(let i=0;i<spans.length;i++){
+       if(spans.start(i)<=next&&next<=spans.end(i)){cached=true;break}
+     }
+     if(!cached)return
+     video.currentTime=next
+     paint(next)
+   }
+   if(next<=limit){jump(limit);return}
+   request=requestAnimationFrame(bufferedStep)
+ }
+ if(mobileMedia&&dir<0&&activeVideo===video&&video.readyState>=2&&!video.hidden){
+   request=requestAnimationFrame(bufferedStep)
+ }
+ function present(){
+   player.onseeked=null
+   if(mode!==target)return
+   activeVideo=player;tick()
+   setTimeout(()=>{if(activeVideo===player&&mode===target&&!player.paused)warmOther(dir)},120)
+ }
  player.onplaying=()=>{
- player.onplaying=null
- if(mode!==target)return
- activeVideo=player;tick()
- setTimeout(()=>{if(activeVideo===player&&mode===target&&!player.paused)warmOther(dir)},120)
+   player.onplaying=null
+   if(mode!==target)return
+   cancelAnimationFrame(request)
+   if(dir<0&&start>t&&last-player.currentTime>t+.04){
+     player.onseeked=present
+     player.currentTime=last-t
+   }else present()
  }
  player.play().catch(err=>{if(err.name!=='AbortError'&&mode===target)jump(limit)})
 }
