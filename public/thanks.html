@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IlIcwmjl0rET0Et4Xpy/LAHW4yEi//tnXtB7WaG6h6M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-xFYgrZ4t3/cfx838bnPw0yYfGcJ50HOJIlf85a8hs7s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thank you · Rakecrew</title>
-<link rel="icon" href="mark.png">
+<link rel="icon" href="mark.webp">
 <style>
 *{box-sizing:border-box}
 body{--ink:#103927;--action:#155a40;--wash:#ebf5ec;margin:0;color:var(--ink);background:var(--wash);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
@@ -33,7 +33,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 <main>
 <img class="cover" alt="">
 <article>
-<a class="brand" href="index.html" aria-label="Rakecrew home"><img src="mark.png" alt="">akecrew</a>
+<a class="brand" href="index.html" aria-label="Rakecrew home"><img src="mark.webp" alt="">akecrew</a>
 <div class="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-9" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Request received</span></div>
 <h1>Over to the crew.</h1>
 <p>Thanks, we’ve received your request. We’ll be in touch shortly.</p>
@@ -43,12 +43,12 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 <script>
 const kind=new URLSearchParams(location.search).get('form')
 const pages=new Map([
- ['garden',['about.jpg','Over to the crew.','Thanks, we’ve received your garden visit request. We’ll be in touch shortly to arrange a time.']],
- ['studio',['lavenderwide.jpg','Over to the crew.','Thanks for sharing your garden plans. We’ll review the details and get in touch shortly.']],
- ['cleaning',['interior.png','Leave it to the crew.','Thanks, we’ve received your cleaning enquiry. We’ll be in touch shortly about your quote.']],
- ['careers',['careers.png','Thanks for reaching out.','We’ve received your application. Our team will review it and get in touch shortly.']]
+ ['garden',['about.webp','Over to the crew.','Thanks, we’ve received your garden visit request. We’ll be in touch shortly to arrange a time.']],
+ ['studio',['lavenderwide.webp','Over to the crew.','Thanks for sharing your garden plans. We’ll review the details and get in touch shortly.']],
+ ['cleaning',['interior.webp','Leave it to the crew.','Thanks, we’ve received your cleaning enquiry. We’ll be in touch shortly about your quote.']],
+ ['careers',['careers.webp','Thanks for reaching out.','We’ve received your application. Our team will review it and get in touch shortly.']]
 ])
-const [image,title,message]=pages.get(kind)||['about.jpg']
+const [image,title,message]=pages.get(kind)||['about.webp']
 document.querySelector('.cover').src=image
 if(title){
  document.body.className=kind
