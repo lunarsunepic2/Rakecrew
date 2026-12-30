@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getStripe } from "@/lib/stripe";
-import { generateBookingReference } from "@/lib/pricing";
-import { sendBookingConfirmationEmails } from "@/lib/email";
+import { confirmPaidBooking } from "@/lib/confirm-booking";
 import Stripe from "stripe";
 
 export const runtime = "nodejs";
@@ -41,68 +40,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    const booking = await prisma.booking.findUnique({ where: { id: bookingId } });
+    const booking = await confirmPaidBooking(bookingId, session);
     if (!booking) {
       console.error("[webhook] booking not found", bookingId);
-      return NextResponse.json({ received: true });
-    }
-
-    // Idempotency: already processed
-    if (booking.paymentStatus === "PAID" || booking.paymentStatus === "PARTIALLY_PAID") {
-      return NextResponse.json({ received: true });
-    }
-
-    const amountPaid = session.amount_total ?? 0;
-    const paymentType = session.metadata?.paymentType || booking.paymentType;
-    const paymentStatus =
-      paymentType === "full" || amountPaid >= booking.totalAmountPence
-        ? "PAID"
-        : "PARTIALLY_PAID";
-
-    const remaining =
-      paymentStatus === "PAID"
-        ? 0
-        : Math.max(0, booking.totalAmountPence - amountPaid);
-
-    const reference = booking.reference || generateBookingReference();
-
-    const paymentIntentId =
-      typeof session.payment_intent === "string"
-        ? session.payment_intent
-        : session.payment_intent?.id || null;
-
-    const updated = await prisma.booking.update({
-      where: { id: booking.id },
-      data: {
-        reference,
-        status: "CONFIRMED",
-        paymentStatus,
-        amountPaidPence: amountPaid,
-        remainingPence: remaining,
-        stripePaymentId: paymentIntentId,
-        paidAt: new Date(),
-      },
-    });
-
-    try {
-      await sendBookingConfirmationEmails({
-        reference: updated.reference!,
-        customerName: updated.customerName,
-        customerEmail: updated.customerEmail,
-        customerPhone: updated.customerPhone,
-        serviceLabel: updated.serviceLabel,
-        address: updated.address,
-        preferredDate: updated.preferredDate,
-        preferredTime: updated.preferredTime,
-        requirements: updated.requirements,
-        totalAmountPence: updated.totalAmountPence,
-        amountPaidPence: updated.amountPaidPence,
-        remainingPence: updated.remainingPence,
-        paymentStatus: updated.paymentStatus,
-        stripePaymentId: updated.stripePaymentId,
-      });
-    } catch (emailErr) {
-      console.error("[webhook] email failed", emailErr);
     }
   }
 

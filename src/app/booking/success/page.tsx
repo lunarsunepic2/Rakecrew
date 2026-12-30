@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { getStripe } from "@/lib/stripe";
-import { formatGBP, generateBookingReference } from "@/lib/pricing";
-import { sendBookingConfirmationEmails } from "@/lib/email";
+import { confirmPaidBooking } from "@/lib/confirm-booking";
+import { formatGBP } from "@/lib/pricing";
 
 export const metadata = {
   title: "Booking Confirmed",
@@ -19,59 +19,13 @@ export default async function BookingSuccessPage({ searchParams }: Props) {
     ? await prisma.booking.findFirst({ where: { stripeSessionId: session_id } })
     : null;
 
-  // Fallback: if webhook hasn't fired yet in local/test, sync from Stripe session
+  // Fallback: if the webhook hasn't landed yet, sync from the Stripe session
   if (booking && booking.paymentStatus === "PENDING" && session_id) {
     try {
       const stripe = getStripe();
       const session = await stripe.checkout.sessions.retrieve(session_id);
       if (session.payment_status === "paid") {
-        const amountPaid = session.amount_total ?? 0;
-        const paymentStatus =
-          booking.paymentType === "full" || amountPaid >= booking.totalAmountPence
-            ? "PAID"
-            : "PARTIALLY_PAID";
-        const remaining =
-          paymentStatus === "PAID"
-            ? 0
-            : Math.max(0, booking.totalAmountPence - amountPaid);
-        const reference = booking.reference || generateBookingReference();
-        const paymentIntentId =
-          typeof session.payment_intent === "string"
-            ? session.payment_intent
-            : null;
-
-        booking = await prisma.booking.update({
-          where: { id: booking.id },
-          data: {
-            reference,
-            status: "CONFIRMED",
-            paymentStatus,
-            amountPaidPence: amountPaid,
-            remainingPence: remaining,
-            stripePaymentId: paymentIntentId,
-            paidAt: new Date(),
-          },
-        });
-
-        // Send emails if webhook missed (dev); webhook path is still primary
-        if (booking.reference) {
-          await sendBookingConfirmationEmails({
-            reference: booking.reference,
-            customerName: booking.customerName,
-            customerEmail: booking.customerEmail,
-            customerPhone: booking.customerPhone,
-            serviceLabel: booking.serviceLabel,
-            address: booking.address,
-            preferredDate: booking.preferredDate,
-            preferredTime: booking.preferredTime,
-            requirements: booking.requirements,
-            totalAmountPence: booking.totalAmountPence,
-            amountPaidPence: booking.amountPaidPence,
-            remainingPence: booking.remainingPence,
-            paymentStatus: booking.paymentStatus,
-            stripePaymentId: booking.stripePaymentId,
-          }).catch(() => undefined);
-        }
+        booking = await confirmPaidBooking(booking.id, session);
       }
     } catch (e) {
       console.error("[success] stripe sync", e);
