@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB">
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NSeP4Xe6WWC9pWb6cbZlGqj9C3CrduO2lzA8yjFr3pE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-NSeP4Xe6WWC9pWb6cbZlGqj9C3CrduO2lzA8yjFr3pE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co https://kktlswjtfjpderolaeje.supabase.co; form-action https://formsubmit.co; base-uri 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfcf9">
 <link rel="icon" href="mark.webp">
@@ -372,7 +372,7 @@ form[data-delivery] button:disabled{opacity:.6;cursor:wait}
 <form method="post" action="https://formsubmit.co/ajax/sales@rakecrew.com" enctype="multipart/form-data" data-delivery="cleaning"><label>Your name<input name="name" required maxlength="85" autocomplete="name"></label><label>Email address<input name="email" type="email" required maxlength="150" autocomplete="email"></label><label>Cleaning service<select id="cleanType" name="service"></select></label>
 <label>Postcode<input required id="cleanPost" name="postcode" autocomplete="postal-code" maxlength="12" placeholder="Your UK postcode"></label>
 <label>Tell us about your space<textarea id="cleanNotes" name="notes" rows="4" maxlength="500" placeholder="Rooms, frequency and any preferred dates"></textarea></label>
-<p>Your details go to sales@rakecrew.com via FormSubmit.</p><input type="hidden" name="_subject" value="Rakecrew | Cleaning quote"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button class="pill" type="submit">Request a quote →</button></form></dialog>
+<p>Your details go to sales@rakecrew.com via FormSubmit and are saved in our enquiry system.</p><input type="hidden" name="_subject" value="Rakecrew | Cleaning quote"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button class="pill" type="submit">Request a quote →</button></form></dialog>
 
 
 <dialog id="booking" aria-labelledby="visit"><div class="row"><h2 id="visit">Book your garden visit</h2><button class="close" aria-label="Close booking">×</button></div>
@@ -380,7 +380,7 @@ form[data-delivery] button:disabled{opacity:.6;cursor:wait}
 <form method="post" action="https://formsubmit.co/ajax/sales@rakecrew.com" enctype="multipart/form-data" data-delivery="garden"><label>Your name<input name="name" required maxlength="85" autocomplete="name"></label><label>Email address<input name="email" type="email" required maxlength="150" autocomplete="email"></label><label>What does your garden need?<select id="work" name="service"><option>Garden tidy-up</option><option>Grass cutting and weeding</option><option>Patio washing</option><option>Garden waste removal</option><option>Hedge trimming</option><option>Planting</option></select></label>
 <label>Postcode<input id="postcode" name="postcode" autocomplete="postal-code" maxlength="12" placeholder="Your UK postcode" required></label>
 <label>Preferred date (optional)<input id="date" name="preferred_date" type="date"></label>
-<label>Anything else? (optional)<textarea id="notes" name="notes" maxlength="400" rows="2" placeholder="Tell us about your garden"></textarea></label><p>Your details go to sales@rakecrew.com via FormSubmit. We’ll confirm availability separately.</p><input type="hidden" name="_subject" value="Rakecrew | Garden visit"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button type="submit" class="pill">Request a visit →</button>
+<label>Anything else? (optional)<textarea id="notes" name="notes" maxlength="400" rows="2" placeholder="Tell us about your garden"></textarea></label><p>Your details go to sales@rakecrew.com via FormSubmit and are saved in our enquiry system. We’ll confirm availability separately.</p><input type="hidden" name="_subject" value="Rakecrew | Garden visit"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden><small role="status" hidden></small><button type="submit" class="pill">Request a visit →</button>
 </form></dialog>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
@@ -822,4 +822,4 @@ else if(!location.hash&&pages.scrollTop)garden()
 window.addEventListener('hashchange',openDestination)
 if(location.hash)openDestination()
 </script>
-<script src="delivery.js?v=2"></script></html>
+<script src="delivery.js?v=3"></script></html>
