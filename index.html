@@ -253,6 +253,10 @@ header,.links a,#services,.local button{transition:color .4s,background-color .4
  #about .pairFilm :is(video,img){object-position:50% center}
 }
 @media(prefers-reduced-motion:reduce){.pairFilm video,.interior video{transition:none}}
+footer .social-links{flex-direction:row;gap:4px;margin-left:-10px}
+footer .social-links a{display:grid;place-items:center;width:44px;height:44px;color:#fff;border-radius:50%}
+footer .social-links a:hover,footer .social-links a:focus-visible{background:#ffffff1f}
+footer .social-links a:focus-visible{outline:2px solid white;outline-offset:2px}
 </style><style>
 form[data-delivery] [hidden]{display:none!important}
 form[data-delivery] [role=status]{font-weight:600;color:#822813}
@@ -343,7 +347,20 @@ form[data-delivery] button:disabled{opacity:.6;cursor:wait}
 <small>Your application and any CV go to sales@rakecrew.com via FormSubmit.</small></form></div>
 </section>
 <footer>
-<div><button class="word homeLink" aria-label="Rakecrew home"><img src="mark.webp" alt="R">akecrew</button></div>
+<div><button class="word homeLink" aria-label="Rakecrew home"><img src="mark.webp" alt="R">akecrew</button>
+<div class="social-links" role="group" aria-label="Follow Rakecrew">
+  <a href="https://www.instagram.com/rakecrew_uk/" aria-label="Rakecrew on Instagram" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="https://www.facebook.com/1552910297909145/" aria-label="Rakecrew on Facebook" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M14 23v-9h3.2l.6-4H14V7.5c0-1.1.5-2.1 2.2-2.1H18V2a22 22 0 0 0-3.2-.3C11.5 1.7 9.5 3.7 9.5 7v3H6v4h3.5v9Z"/>
+    </svg>
+  </a>
+</div>
+</div>
 <div><h3>Explore</h3><button class="homeLink">Garden care</button><a href="studio.html">Garden Studio</a><a href="#cleaning">Cleaning</a><a href="cleaning.html">Cleaning Studio</a><a href="#about">About us</a><a href="#careers">Careers</a></div>
 <div><h3>Contact us</h3><a href="mailto:sales@rakecrew.com">Email us ↗</a><a href="mailto:sales@rakecrew.com">sales@rakecrew.com</a><a href="https://wa.me/447310287294" aria-label="Message Rakecrew on WhatsApp at 07310 287294">07310 287294 · WhatsApp ↗</a></div>
 <div class="topLink"><span>© Rakecrew</span><button class="homeLink">Back to top ↑</button></div>
